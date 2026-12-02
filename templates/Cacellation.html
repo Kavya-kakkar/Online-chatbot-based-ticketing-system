@@ -1,120 +1,92 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cancellation Policy - Ciphers Inc</title>
-    <link rel="stylesheet" href="{% static 'style.css' %}">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f7f7f7;
-            color: #333;
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-        }
-        .container {
-            width: 90%;
-            max-width: 1000px;
-            margin: 30px auto;
-            background: #fff;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-        }
-        h1, h2 {
-            color: #2c3e50;
-        }
-        ul {
-            margin-left: 20px;
-        }
-        .policy-section {
-            margin-bottom: 25px;
-        }
-        .highlight {
-            background: #fff3cd;
-            border-left: 5px solid #f0ad4e;
-            padding: 15px;
-            border-radius: 6px;
-        }
-        .btn {
-            display: inline-block;
-            padding: 12px 20px;
-            background: #c0392b;
-            color: #fff;
-            border-radius: 6px;
-            text-decoration: none;
-            transition: 0.3s;
-        }
-        .btn:hover {
-            background: #a93226;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cancellation Policy | Ciphers Museum</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: #f7f7f7;
+      color: #333;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+    .policy-container {
+      width: 92%;
+      max-width: 1000px;
+      margin: 35px auto 50px;
+      background: #fff;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    }
+    h1, h2 { color: #2c3e50; margin-bottom: 10px; }
+    .policy-container ul { margin-left: 22px; }
+    .policy-section { margin-bottom: 24px; }
+    .highlight {
+      background: #fff3cd;
+      border-left: 5px solid #f0ad4e;
+      padding: 16px;
+      border-radius: 6px;
+    }
+    .btn {
+      display: inline-block;
+      margin-right: 10px;
+      margin-top: 8px;
+      padding: 11px 20px;
+      background: #c0392b;
+      color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .btn:hover { background: #a93226; }
+    .btn-secondary {
+      background: #112a34;
+    }
+    .btn-secondary:hover { background: #02636e; }
+  </style>
 </head>
 <body>
-    <section class="home" id="home">
-        <div class="home-box">
-            <nav>
-                <div class="logo bars">
-                    <div class="bar">
-                        <i class="fa fa-bars"></i>
-                    </div>
-                    <h3><a href="{% url 'index' %}">Ciphers</a></h3>
-                </div>
-                <div class="menu">
-                    <div class="close">
-                        <i class="fa fa-close"></i>
-                    </div>
-                    <ul>
-                        <li><a href= "{% url 'index' %}">Home</a></li>
-                        <li><a href="{% url 'About' %}">about</a></li>
-                        <li><a href="{% url 'time' %}">timing</a></li>
-                        <li><a href="{% url 'exhibit' %}">Exhibition</a></li>
-                        <li><a href="{% url 'event' %}">Events</a></li>
-                    </ul>
-                </div>
-                <div class="login">
-                    {% if user.is_authenticated %}
-                    <li>Hello, {{user.first_name}}</li>
-                    <a href="{% url 'logout' %}">Logout</a>
-                    {% else %}
-                    <a href="{% url 'register' %}" style="margin-right: 15px;">Register</a>
-                    <a href="{% url 'login' %}">login</a>
-                    {% endif %}
-                </div>
-            </nav>
+  {% include 'partials/subpage_nav.html' %}
 
-    <div class="container">
-        <h1>Cancellation Policy</h1>
-        <p>We understand that plans can change. This page explains how cancellations work for bookings made with <strong>Ciphers Inc</strong>.</p>
+  <div class="policy-container">
+    <h1>Cancellation Policy</h1>
+    <p>We understand that plans can change. This page explains how cancellations work for bookings made with <strong>Ciphers Museum</strong>.</p>
 
-        <div class="policy-section">
-            <h2>General Rules</h2>
-            <ul>
-                <li>Cancellations made within <strong>24 hours</strong> of booking are fully refundable.</li>
-                <li>Cancellations made up to <strong>7 days</strong> before the event/service receive a 50% refund.</li>
-                <li>No refunds will be issued for cancellations made less than <strong>48 hours</strong> before the event/service.</li>
-            </ul>
-        </div>
-
-        <div class="policy-section">
-            <h2>How to Cancel</h2>
-            <p>To cancel your booking, please visit your <a href="{% url 'login' %}">account dashboard</a> and select the cancellation option, or contact our support team.</p>
-        </div>
-
-        <div class="policy-section highlight">
-            <h2>Important Notes</h2>
-            <ul>
-                <li>Refunds may take 5-7 business days to process.</li>
-                <li>In case of technical issues or event cancellation from our side, you will receive a full refund.</li>
-                <li>For more details, please check our <a href="{% url 'our_terms' %}">Terms & Conditions</a>.</li>
-            </ul>
-        </div>
-
-        <a href="{% url 'booking_guide' %}" class="btn">Back to Booking Guide</a>
+    <div class="policy-section">
+      <h2>General Rules</h2>
+      <ul>
+        <li>Cancellations made within <strong>24 hours</strong> of booking are fully refundable.</li>
+        <li>Cancellations made up to <strong>7 days</strong> before the event/visit receive a 50% refund.</li>
+        <li>No refunds will be issued for cancellations made less than <strong>48 hours</strong> before the event/visit.</li>
+      </ul>
     </div>
+
+    <div class="policy-section">
+      <h2>How to Cancel</h2>
+      <p>To cancel or reschedule your booking, please visit your <a href="{% url 'my_bookings' %}">My Bookings dashboard</a> and select the update or cancel option, or contact our support team.</p>
+    </div>
+
+    <div class="policy-section highlight">
+      <h2>Important Notes</h2>
+      <ul>
+        <li>Refunds may take 5–7 business days to process.</li>
+        <li>In case of technical issues or event cancellation from our side, you will receive a full refund.</li>
+        <li>For more details, please check our <a href="{% url 'our_terms' %}">Terms &amp; Conditions</a>.</li>
+      </ul>
+    </div>
+
+    <a href="{% url 'my_bookings' %}" class="btn btn-secondary">Manage My Bookings</a>
+    <a href="{% url 'booking_guide' %}" class="btn">Back to Booking Guide</a>
+  </div>
+
+  {% include 'partials/chatbot_widget.html' %}
 </body>
 </html>

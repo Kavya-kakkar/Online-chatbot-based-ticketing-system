@@ -4,170 +4,140 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Museum Timing</title>
+  <title>Museum Timing | Ciphers Museum</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="{% static 'style.css' %}">
-
-  <!-- TIMING PAGE FIX + TABLE STYLES -->
   <style>
-
-    /* Fix: remove fullscreen hero height from timing page */
-    #home {
-        height: auto !important;
-        background: none !important;
-        padding-bottom: 20px;
-    }
-
-    /* Heading */
+    body { background: #f4f6f4; }
     .main-heading {
-        font-size: 3rem;
-        margin-bottom: 20px;
-        color: #1c4526;
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      color: #1c4526;
     }
-
-    /* Timing page container */
     .timing-section {
-        padding: 40px 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+      padding: 30px 16px 60px;
+      display: flex;
+      justify-content: center;
     }
-
     .timing-container {
-        width: 85%;
-        margin: auto;
-        text-align: center;
-    }
-
-    /* Table box */
-    .timing-table-box {
-        display: flex;
-        justify-content: center;
-        width: 100%;
+      width: 100%;
+      max-width: 960px;
+      margin: auto;
+      text-align: center;
     }
     .floating-card {
-      background: rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(10px);
-      padding: 30px;
-      border-radius: 20px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
-      width: 90%;
-      margin: 40px auto;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 18px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.1);
+      margin: 24px auto;
+      overflow-x: auto;
     }
-    .floating-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
-    }
-
-    /* Table styling */
     .timing-table {
-        width: 80%;
-        border-collapse: collapse;
-        background: #fff;
-        border-radius: 10px;
-        overflow: hidden;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
     }
-
     .timing-table th {
-        background: #1c4526;  /* dark green from your theme */
-        color: #fff;
-        padding: 15px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
+      background: #1c4526;
+      color: #fff;
+      padding: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.9rem;
     }
-
     .timing-table td {
-        padding: 15px;
-        border-bottom: 1px solid #ddd;
-        font-size: 1rem;
+      padding: 13px 14px;
+      border-bottom: 1px solid #eee;
+      font-size: 0.98rem;
     }
-
-    .timing-table tr:last-child td {
-        border-bottom: none;
+    .timing-table tr:last-child td { border-bottom: none; }
+    .closed { color: #c0392b; font-weight: 700; }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+      text-align: left;
     }
-
-    .closed {
-        color: red;
-        font-weight: bold;
+    .price-box {
+      background: #f9faf9;
+      border: 1px solid #e1e6e1;
+      border-radius: 12px;
+      padding: 16px;
     }
-
+    .price-box h3 { color: #112a34; font-size: 1.05rem; margin-bottom: 4px; }
+    .price-value { color: #02636e; font-size: 1.3rem; font-weight: 700; margin-bottom: 6px; }
+    .cta-book {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 24px;
+      background: #112a34;
+      color: #ffffff;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .cta-book:hover { background: #02636e; }
+    @media (max-width: 600px) {
+      .main-heading { font-size: 1.9rem; }
+      .floating-card { padding: 14px; }
+    }
   </style>
-
 </head>
 <body>
+  {% include 'partials/subpage_nav.html' %}
 
-<!-- NAVBAR -->
-<section class="home" id="home">
-  <div class="home-box">
-    <nav>
-      <div class="logo bars">
-        <h3><a href="{% url 'index' %}">Ciphers</a></h3>
+  <section class="timing-section">
+    <div class="timing-container">
+      <h1 class="main-heading">Museum Visiting Hours</h1>
+
+      <div class="floating-card">
+        <table class="timing-table">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Opening Time</th>
+              <th>Closing Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for t in timings %}
+            <tr>
+              <td>{{ t.day }}</td>
+              {% if t.is_closed %}
+                <td class="closed" colspan="2">Closed</td>
+              {% else %}
+                <td>{{ t.open_time }}</td>
+                <td>{{ t.close_time }}</td>
+              {% endif %}
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="3">Schedule information will be updated shortly.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
       </div>
 
-      <div class="menu">
-        <ul>
-          <li><a href="{% url 'index' %}">Home</a></li>
-          <li><a href="{% url 'About' %}">About</a></li>
-          <li><a href="{% url 'time' %}">Timing</a></li>
-          <li><a href="{% url 'exhibit' %}">Exhibition</a></li>
-          <li><a href="{% url 'event' %}">Events</a></li>
-        </ul>
-      </div>
-
-      <div class="login">
-        <ul>
-          {% if user.is_authenticated %}
-            <li>Hello, {{ user.first_name }}</li>
-            <li><a href="{% url 'logout' %}">Logout</a></li>
-          {% else %}
-            <li><a href="{% url 'register' %}">Register</a></li>
-            <li><a href="{% url 'login' %}">Login</a></li>
-          {% endif %}
-        </ul>
-      </div>
-    </nav>
-  </div>
-</section>
-
-<!-- MAIN PAGE CONTENT -->
-<section class="timing-section">
-  <div class="timing-container">
-
-    <h1 class="main-heading">⏰ Museum Timing</h1>
-
-    <div class="timing-table-box floating-card">
-      <table class="timing-table">
-        <thead>
-          <tr>
-            <th>Day</th>
-            <th>Opening Time</th>
-            <th>Closing Time</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          {% for t in timings %}
-          <tr>
-            <td>{{ t.day }}</td>
-
-            {% if t.is_closed %}
-              <td class="closed">Closed</td>
-              <td class="closed">Closed</td>
-            {% else %}
-              <td>{{ t.open_time }}</td>
-              <td>{{ t.close_time }}</td>
-            {% endif %}
-          </tr>
+      <div class="floating-card">
+        <h2 style="color:#1c4526; margin-bottom:10px;">Ticket Categories &amp; Standard Pricing</h2>
+        <div class="pricing-grid">
+          {% for key, info in ticket_categories.items %}
+          <div class="price-box">
+            <h3>{{ info.label }}</h3>
+            <div class="price-value">₹{{ info.price }}</div>
+            <p style="font-size:0.88rem; color:#555;">{{ info.description }}</p>
+          </div>
           {% endfor %}
-        </tbody>
-
-      </table>
+        </div>
+        <a href="{% url 'book_ticket' %}" class="cta-book">Book Tickets Now</a>
+      </div>
     </div>
+  </section>
 
-  </div>
-</section>
-
-
+  {% include 'partials/chatbot_widget.html' %}
 </body>
 </html>

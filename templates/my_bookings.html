@@ -1,0 +1,189 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings | Ciphers Museum</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  <style>
+    body { background: #f6f4f1; color: #1f2d33; }
+    .bookings-container {
+      max-width: 1050px;
+      margin: 2rem auto 4rem;
+      padding: 0 1rem;
+    }
+    .bookings-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .bookings-header h1 {
+      font-size: 2rem;
+      color: #112a34;
+    }
+    .btn-primary-action {
+      display: inline-block;
+      background: #112a34;
+      color: #ffffff;
+      padding: 0.7rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-primary-action:hover {
+      background: #02636e;
+    }
+    .ticket-grid {
+      display: grid;
+      gap: 1rem;
+    }
+    .ticket-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 1.4rem 1.5rem;
+      box-shadow: 0 6px 20px rgba(17, 42, 52, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .ticket-meta h3 {
+      color: #112a34;
+      font-size: 1.15rem;
+      margin-bottom: 0.35rem;
+    }
+    .ticket-meta p {
+      color: #556369;
+      font-size: 0.9rem;
+      margin: 0.2rem 0;
+    }
+    .ref-badge {
+      display: inline-block;
+      background: #eef5f6;
+      color: #02636e;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-right: 0.5rem;
+    }
+    .status-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+    }
+    .status-confirmed { background: #e6f6ee; color: #155736; }
+    .status-cancelled { background: #fdecec; color: #842029; }
+    .ticket-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+    .inline-edit-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .inline-edit-form input {
+      padding: 0.45rem 0.6rem;
+      border: 1px solid #d1cbc3;
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+    .btn-sm {
+      padding: 0.48rem 0.9rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-update { background: #02636e; color: #ffffff; }
+    .btn-cancel { background: #dc3545; color: #ffffff; }
+    .empty-state {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(17, 42, 52, 0.08);
+    }
+  </style>
+</head>
+<body>
+  {% include 'partials/subpage_nav.html' %}
+
+  <main class="bookings-container">
+    <div class="bookings-header">
+      <div>
+        <h1>My Ticket Bookings</h1>
+        <p style="color: #5b6a70;">Active confirmed bookings: <strong>{{ confirmed_count }}</strong></p>
+      </div>
+      <a href="{% url 'book_ticket' %}" class="btn-primary-action">+ Book New Ticket</a>
+    </div>
+
+    {% if tickets %}
+      <div class="ticket-grid">
+        {% for t in tickets %}
+          <article class="ticket-card">
+            <div class="ticket-meta">
+              <div style="margin-bottom: 0.45rem;">
+                <span class="ref-badge">{{ t.booking_ref }}</span>
+                <span class="status-badge {% if t.status == 'confirmed' %}status-confirmed{% else %}status-cancelled{% endif %}">
+                  {{ t.get_status_display }}
+                </span>
+              </div>
+              <h3>{{ t.target_title }}</h3>
+              <p>
+                <strong>Category:</strong> {{ t.get_ticket_type_display }} &bull;
+                <strong>Passes:</strong> {{ t.quantity }} &bull;
+                <strong>Total:</strong> ₹{{ t.total_price }}
+              </p>
+              <p>
+                <strong>Visit Date:</strong> {% if t.visit_date %}{{ t.visit_date }}{% else %}Flexible{% endif %} &bull;
+                <strong>Booked:</strong> {{ t.booking_date|date:"M d, Y" }}
+              </p>
+              {% if t.notes %}
+                <p><strong>Notes:</strong> {{ t.notes }}</p>
+              {% endif %}
+            </div>
+
+            {% if t.status == 'confirmed' %}
+              <div class="ticket-actions">
+                <form method="post" action="{% url 'update_ticket' t.id %}" class="inline-edit-form">
+                  {% csrf_token %}
+                  <input type="date" name="visit_date" min="{{ today }}" value="{{ t.visit_date|date:'Y-m-d' }}" aria-label="Update visit date">
+                  <input type="number" name="quantity" min="1" max="20" value="{{ t.quantity }}" style="width: 68px;" aria-label="Update quantity">
+                  <button type="submit" class="btn-sm btn-update">Update</button>
+                </form>
+
+                <form method="post" action="{% url 'cancel_ticket' t.id %}" onsubmit="return confirm('Cancel booking {{ t.booking_ref }}?');">
+                  {% csrf_token %}
+                  <button type="submit" class="btn-sm btn-cancel">Cancel</button>
+                </form>
+              </div>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h2>No Bookings Yet</h2>
+        <p style="margin: 0.75rem 0 1.4rem; color: #5b6a70;">Ready to explore Ciphers Museum? Reserve your entry or event ticket online.</p>
+        <a href="{% url 'book_ticket' %}" class="btn-primary-action">Book Your First Ticket</a>
+      </div>
+    {% endif %}
+  </main>
+
+  {% include 'partials/chatbot_widget.html' %}
+</body>
+</html>

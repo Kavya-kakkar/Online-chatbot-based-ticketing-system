@@ -1,171 +1,120 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Careers at Ciphers Inc</title>
+  <title>Careers at Ciphers Museum</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="{% static 'style.css' %}">
   <style>
     body {
-      font-family: "Segoe UI", Arial, sans-serif;
+      font-family: 'Poppins', "Segoe UI", Arial, sans-serif;
       background: #f5f7fa;
       color: #333;
       margin: 0;
       padding: 0;
     }
     .hero {
-      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
-                  url("{% static 'images/career-banner.jpg' %}") center/cover no-repeat;
+      background: linear-gradient(rgba(17, 42, 52, 0.72), rgba(17, 42, 52, 0.78)),
+                  url("{% static 'images/about4.png' %}") center/cover no-repeat;
       color: #fff;
-      padding: 80px 20px;
+      padding: 75px 20px;
       text-align: center;
     }
-    .hero h1 {
-      font-size: 3rem;
-      margin-bottom: 10px;
-    }
-    .hero p {
-      font-size: 1.2rem;
-    }
-    .container {
+    .hero h1 { font-size: 2.8rem; margin-bottom: 10px; }
+    .hero p { font-size: 1.15rem; }
+    .career-container {
       max-width: 1100px;
       margin: 40px auto;
       padding: 20px;
     }
-    h2 {
-      color: #2c3e50;
-      margin-bottom: 15px;
-    }
-    .values, .jobs {
-      margin-bottom: 50px;
-    }
+    .career-container section { padding: 0; }
+    h2 { color: #2c3e50; margin-bottom: 15px; }
+    .values, .jobs { margin-bottom: 45px; }
     .values-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 20px;
     }
     .card {
       background: #fff;
       border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-      transition: transform 0.3s;
+      padding: 22px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.08);
     }
-    .card:hover {
-      transform: translateY(-5px);
-    }
-    .jobs-list {
-      list-style: none;
-      padding: 0;
-    }
+    .jobs-list { list-style: none; padding: 0; }
     .jobs-list li {
       background: #fff;
       padding: 20px;
       border-left: 5px solid #3498db;
       border-radius: 8px;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     }
-    .jobs-list li h3 {
-      margin: 0 0 10px;
-    }
+    .jobs-list li h3 { margin: 0 0 8px; }
     .btn {
       display: inline-block;
       margin-top: 10px;
       padding: 10px 18px;
-      background: #3498db;
+      background: #112a34;
       color: #fff;
       border-radius: 6px;
       text-decoration: none;
-      transition: 0.3s;
+      font-weight: 600;
     }
-    .btn:hover {
-      background: #217dbb;
-    }
+    .btn:hover { background: #02636e; }
   </style>
 </head>
 <body>
+  {% include 'partials/subpage_nav.html' %}
 
-  <!-- Navbar -->
-<section class="home" id="home">
-    <div class="home-box">
-      <nav>
-        <div class="logo bars">
-          <div class="bar">
-            <i class="fa fa-bars"></i>
-          </div>
-          <h3><a href="{% url 'index' %}">Ciphers</a></h3>
-        </div>
-        <div class="menu">
-          <div class="close">
-            <i class="fa fa-close"></i>
-          </div>
-          <ul>
-            <li><a href= "{% url 'index' %}">Home</a></li>
-            <li><a href="{% url 'About' %}">about</a></li>
-            <li><a href="{% url 'time' %}">timing</a></li>
-            <li><a href="{% url 'exhibit' %}">Exhibition</a></li>
-            <li><a href="{% url 'event' %}">Events</a></li>
-          </ul>
-        </div>
-        <div class="login">
-          {% if user.is_authenticated %}
-          <li>Hello, {{user.first_name}}</li>
-          <a href="accounts/logout">Logout</a>
-          {% else %}
-          <a href="accounts/register" style="margin-right: 15px;">Register</a>
-          <a href="accounts/login">login</a>
-          {% endif %}
-        </div>
-      </nav>
   <section class="hero">
     <h1>Join Our Team</h1>
-    <p>At Ciphers Inc, we are building the future with innovation, collaboration, and passion.</p>
+    <p>At Ciphers Museum, we are preserving heritage with innovation, collaboration, and passion.</p>
   </section>
 
-  <div class="container">
-    <!-- Company Values -->
+  <div class="career-container">
     <section class="values">
       <h2>Why Work With Us?</h2>
       <div class="values-grid">
         <div class="card">
-          <h3>🌍 Global Impact</h3>
-          <p>Work on projects that solve real-world problems and impact millions of users worldwide.</p>
+          <h3>Cultural Impact</h3>
+          <p>Work on projects that preserve art and history and enrich visitor experiences.</p>
         </div>
         <div class="card">
-          <h3>🤝 Collaborative Culture</h3>
+          <h3>Collaborative Culture</h3>
           <p>We believe in teamwork, open communication, and helping each other grow.</p>
         </div>
         <div class="card">
-          <h3>🚀 Growth Opportunities</h3>
-          <p>Develop your skills with training, mentorship, and exciting career paths.</p>
+          <h3>Growth Opportunities</h3>
+          <p>Develop your skills with curatorial mentorship and digital innovation paths.</p>
         </div>
       </div>
     </section>
 
-    <!-- Job Openings -->
     <section class="jobs">
       <h2>Current Openings</h2>
       <ul class="jobs-list">
         <li>
           <h3>Software Developer (Python/Django)</h3>
-          <p>We are looking for skilled developers with experience in Django and REST APIs.</p>
-          <a href="mailto:hr@ciphersinc.com?subject=Application - Software Developer" class="btn">Apply Now</a>
+          <p>We are looking for skilled developers with experience in Django, PostgreSQL, and conversational AI integrations.</p>
+          <a href="mailto:hr@ciphersmuseum.com?subject=Application%20-%20Software%20Developer" class="btn">Apply Now</a>
         </li>
         <li>
-          <h3>Frontend Developer (React/JS)</h3>
-          <p>Passionate about UI/UX? Join us to build modern web applications with React.</p>
-          <a href="mailto:hr@ciphersinc.com?subject=Application - Frontend Developer" class="btn">Apply Now</a>
+          <h3>Frontend Developer (UI/JS)</h3>
+          <p>Passionate about accessible UI/UX? Join us to build modern museum web applications.</p>
+          <a href="mailto:hr@ciphersmuseum.com?subject=Application%20-%20Frontend%20Developer" class="btn">Apply Now</a>
         </li>
         <li>
-          <h3>Data Analyst (SQL/Python)</h3>
-          <p>Help us make data-driven decisions by analyzing and visualizing insights.</p>
-          <a href="mailto:hr@ciphersinc.com?subject=Application - Data Analyst" class="btn">Apply Now</a>
+          <h3>Museum Curator &amp; Archivist</h3>
+          <p>Help us curate exhibitions, preserve artifacts, and create educational tours for visitors.</p>
+          <a href="mailto:hr@ciphersmuseum.com?subject=Application%20-%20Museum%20Curator" class="btn">Apply Now</a>
         </li>
       </ul>
     </section>
   </div>
+
+  {% include 'partials/chatbot_widget.html' %}
 </body>
 </html>

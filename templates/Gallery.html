@@ -2,227 +2,152 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gallery | Ciphers</title>
-    <link rel="stylesheet" href="{% static 'style.css' %}">
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #f0f7ff, #e8ecff);
-            margin: 0;
-            padding: 0;
-            color: #333;
-        }
-
-        header {
-            text-align: center;
-            padding: 50px 20px 20px;
-        }
-
-        header h1 {
-            font-size: 2.5rem;
-            color: #002b80;
-        }
-
-        header p {
-            font-size: 1.1rem;
-            color: #555;
-        }
-
-        .gallery-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-            padding: 40px 60px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .gallery-item {
-            position: relative;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            display: block;
-            border-radius: 15px;
-            transition: transform 0.4s ease;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.1);
-        }
-
-        .gallery-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-        }
-
-        .gallery-caption {
-            position: absolute;
-            bottom: 0;
-            background: rgba(0, 43, 128, 0.8);
-            color: #fff;
-            width: 100%;
-            text-align: center;
-            padding: 12px 0;
-            font-weight: 500;
-            font-size: 1rem;
-            transition: background 0.3s;
-        }
-
-        .gallery-item:hover .gallery-caption {
-            background: rgba(0, 43, 128, 0.95);
-        }
-
-        /* Lightbox Modal */
-        .lightbox {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            padding-top: 80px;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.85);
-        }
-
-        .lightbox-content {
-            margin: auto;
-            display: block;
-            max-width: 85%;
-            border-radius: 10px;
-            box-shadow: 0 0 20px rgba(255,255,255,0.3);
-        }
-
-        .close-btn {
-            position: absolute;
-            top: 20px;
-            right: 40px;
-            color: white;
-            font-size: 2rem;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px 0;
-            background-color: #002b80;
-            color: #fff;
-            margin-top: 60px;
-            border-radius: 10px 10px 0 0;
-        }
-
-        footer a {
-            color: #aaccff;
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
-        }
-
-        @media (max-width: 600px) {
-            .gallery-container {
-                padding: 20px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Ciphers Museum</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f0f7ff, #e8ecff);
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header { text-align: center; padding: 36px 20px 10px; }
+    header h1 { font-size: 2.5rem; color: #002b80; }
+    header p { font-size: 1.05rem; color: #555; }
+    .gallery-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      padding: 30px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      background: rgba(17, 42, 52, 0.85);
+      color: #fff;
+      width: 100%;
+      text-align: center;
+      padding: 12px 0;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 9998;
+      padding-top: 70px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.88);
+    }
+    .lightbox-content {
+      margin: auto;
+      display: block;
+      max-width: 88%;
+      max-height: 80vh;
+      border-radius: 10px;
+    }
+    .close-btn {
+      position: absolute;
+      top: 18px;
+      right: 32px;
+      color: white;
+      font-size: 2.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+    footer.simple-footer {
+      text-align: center;
+      padding: 28px 16px;
+      background-color: #112a34;
+      color: #fff;
+      margin-top: 50px;
+    }
+    footer.simple-footer a { color: #b4a192; text-decoration: none; }
+  </style>
 </head>
 <body>
-    <section class="home" id="home">
-        <div class="home-box">
-            <nav>
-                <div class="logo bars">
-                    <div class="bar">
-                        <i class="fa fa-bars"></i>
-                    </div>
-                    <h3><a href="{% url 'index' %}">Ciphers</a></h3>
-                </div>
-                <div class="menu">
-                    <div class="close">
-                        <i class="fa fa-close"></i>
-                    </div>
-                    <ul>
-                        <li><a href= "{% url 'index' %}">Home</a></li>
-                        <li><a href="{% url 'About' %}">about</a></li>
-                        <li><a href="{% url 'time' %}">timing</a></li>
-                        <li><a href="{% url 'exhibit' %}">Exhibition</a></li>
-                        <li><a href="{% url 'event' %}">Events</a></li>
-                    </ul>
-                </div>
-                <div class="login">
-                    {% if user.is_authenticated %}
-                    <li>Hello, {{user.first_name}}</li>
-                    <a href="{% url 'logout' %}">Logout</a>
-                    {% else %}
-                    <a href="{% url 'register' %}" style="margin-right: 15px;">Register</a>
-                    <a href="{% url 'login' %}">login</a>
-                    {% endif %}
-                </div>
-            </nav>
+  {% include 'partials/subpage_nav.html' %}
 
-    <header>
-        <h1>Our Gallery</h1>
-        <p>Explore captivating moments from our exhibitions, events, and art experiences.</p>
-    </header>
+  <header>
+    <h1>Our Gallery</h1>
+    <p>Explore captivating moments from our exhibitions, events, and art experiences.</p>
+  </header>
 
-    <div class="gallery-container">
-        <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1586853630188-4c7f29f3e27f" alt="Museum Art 1" onclick="openLightbox(this)">
-            <div class="gallery-caption">Abstract Art Exhibit</div>
-        </div>
-        <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1529634806980-86d8a3a5a71b" alt="Museum Art 2" onclick="openLightbox(this)">
-            <div class="gallery-caption">Sculpture Hall</div>
-        </div>
-        <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" alt="Gallery Room" onclick="openLightbox(this)">
-            <div class="gallery-caption">Historical Artifacts</div>
-        </div>
-        <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1511765224389-37f0e77cf0eb" alt="Art 3" onclick="openLightbox(this)">
-            <div class="gallery-caption">Art After Dark</div>
-        </div>
-        <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1509343256512-d77a5cb3791b" alt="Art 4" onclick="openLightbox(this)">
-            <div class="gallery-caption">Modern Art Gallery</div>
-        </div>
-        <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1616401784047-6a6a0bfc7f35" alt="Art 5" onclick="openLightbox(this)">
-            <div class="gallery-caption">Cultural Heritage Exhibit</div>
-        </div>
+  <div class="gallery-container">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1586853630188-4c7f29f3e27f" alt="Abstract Art Exhibit" onclick="openLightbox(this)">
+      <div class="gallery-caption">Abstract Art Exhibit</div>
     </div>
-
-    <!-- Lightbox Modal -->
-    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-        <span class="close-btn" onclick="closeLightbox()">&times;</span>
-        <img class="lightbox-content" id="lightbox-img">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1529634806980-86d8a3a5a71b" alt="Sculpture Hall" onclick="openLightbox(this)">
+      <div class="gallery-caption">Sculpture Hall</div>
     </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" alt="Historical Artifacts" onclick="openLightbox(this)">
+      <div class="gallery-caption">Historical Artifacts</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1511765224389-37f0e77cf0eb" alt="Art After Dark" onclick="openLightbox(this)">
+      <div class="gallery-caption">Art After Dark</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1509343256512-d77a5cb3791b" alt="Modern Art Gallery" onclick="openLightbox(this)">
+      <div class="gallery-caption">Modern Art Gallery</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1616401784047-6a6a0bfc7f35" alt="Cultural Heritage Exhibit" onclick="openLightbox(this)">
+      <div class="gallery-caption">Cultural Heritage Exhibit</div>
+    </div>
+  </div>
 
-    <footer>
-        <p>© 2025 Ciphers Inc. | <a href="{% url 'Privacy' %}">Privacy Policy</a> | <a href="{% url 'our_terms' %}">Terms & Conditions</a></p>
-    </footer>
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <button type="button" class="close-btn" onclick="closeLightbox()" aria-label="Close image preview">&times;</button>
+    <img class="lightbox-content" id="lightbox-img" alt="Expanded artwork preview">
+  </div>
 
-    <script>
-        function openLightbox(img) {
-            document.getElementById("lightbox").style.display = "block";
-            document.getElementById("lightbox-img").src = img.src;
-        }
+  <footer class="simple-footer">
+    <p>&copy; 2025 Ciphers Museum. | <a href="{% url 'Privacy' %}">Privacy Policy</a> | <a href="{% url 'our_terms' %}">Terms &amp; Conditions</a></p>
+  </footer>
 
-        function closeLightbox() {
-            document.getElementById("lightbox").style.display = "none";
-        }
-    </script>
+  <script>
+    function openLightbox(img) {
+      document.getElementById("lightbox").style.display = "block";
+      document.getElementById("lightbox-img").src = img.src;
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").style.display = "none";
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+  </script>
 
+  {% include 'partials/chatbot_widget.html' %}
 </body>
 </html>

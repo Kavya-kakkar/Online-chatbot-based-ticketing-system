@@ -1,0 +1,40 @@
+<section class="home home-compact" id="home">
+  <div class="home-box">
+    <nav>
+      <div class="logo bars">
+        <div class="bar" aria-label="Open menu" role="button" tabindex="0">
+          <i class="fa fa-bars"></i>
+        </div>
+        <h3><a href="{% url 'index' %}">Ciphers</a></h3>
+      </div>
+      <div class="menu">
+        <div class="close" aria-label="Close menu" role="button" tabindex="0">
+          <i class="fa fa-times"></i>
+        </div>
+        <ul>
+          <li><a href="{% url 'index' %}">Home</a></li>
+          <li><a href="{% url 'About' %}">About</a></li>
+          <li><a href="{% url 'time' %}">Timing</a></li>
+          <li><a href="{% url 'exhibit' %}">Exhibition</a></li>
+          <li><a href="{% url 'event' %}">Events</a></li>
+          <li><a href="{% url 'book_ticket' %}">Book Tickets</a></li>
+          {% if user.is_authenticated %}
+          <li><a href="{% url 'my_bookings' %}">My Bookings</a></li>
+          {% endif %}
+        </ul>
+      </div>
+      <div class="login">
+        <ul>
+          {% if user.is_authenticated %}
+            <li class="user-greeting">Hello, {{ user.first_name|default:user.username }}</li>
+            <li><a href="{% url 'logout' %}" class="nav-cta">Logout</a></li>
+          {% else %}
+            <li><a href="{% url 'register' %}">Register</a></li>
+            <li><a href="{% url 'login' %}" class="nav-cta">Login</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </nav>
+  </div>
+</section>
+{% include 'partials/messages.html' %}

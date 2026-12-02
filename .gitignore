@@ -2,4 +2,13 @@ accounts/__pycache__
 lama/__pycache__
 onlinechatbot/__pycache__
 __pycache__
+*.py[cod]
 myenv
+venv
+.venv
+.env
+*.log
+db.sqlite3
+media/
+staticfiles/
+dialogflow-key*.json

@@ -4,12 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Registration</title>
+  <title>Registration | Ciphers Museum</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -25,41 +23,37 @@
     .register-card {
       background: #fff;
       width: 100%;
-      max-width: 380px;
+      max-width: 400px;
       border-radius: 20px;
-      padding: 40px 35px;
+      padding: 36px 32px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-      animation: fadeIn 0.8s ease-in-out;
+      animation: fadeIn 0.6s ease-in-out;
     }
 
     h2 {
       text-align: center;
-      margin-bottom: 15px;
+      margin-bottom: 18px;
       color: #333;
     }
 
-    .input-field {
-      margin-bottom: 14px;
-    }
+    .input-field { margin-bottom: 13px; }
 
     label {
       font-weight: 600;
       font-size: 0.9rem;
       color: #444;
       display: block;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
-    .password-wrapper {
-      position: relative;
-    }
+    .password-wrapper { position: relative; }
 
     input {
       width: 100%;
-      padding: 12px;
+      padding: 11px 12px;
       border-radius: 10px;
       border: 1px solid #ccc;
-      font-size: 1rem;
+      font-size: 0.98rem;
       outline: none;
       transition: 0.3s;
     }
@@ -79,17 +73,20 @@
       color: #5563DE;
       font-weight: 600;
       user-select: none;
+      background: none;
+      border: none;
+      padding: 0;
     }
 
     .strength {
-      margin-top: 6px;
-      font-size: 0.85rem;
+      margin-top: 5px;
+      font-size: 0.83rem;
       font-weight: 600;
     }
 
-    .weak { color: red; }
-    .medium { color: orange; }
-    .strong { color: green; }
+    .weak { color: #b02a37; }
+    .medium { color: #d97706; }
+    .strong { color: #155736; }
 
     .register-btn {
       margin-top: 10px;
@@ -105,24 +102,22 @@
       transition: 0.3s;
     }
 
-    .register-btn:hover {
-      background: #4052c5;
-    }
+    .register-btn:hover { background: #4052c5; }
 
-    .messages {
-      text-align: center;
-      margin-top: 8px;
-    }
+    .messages { text-align: center; margin-top: 10px; }
 
-    .messages h3 {
-      color: red;
-      font-size: 0.9rem;
+    .messages p {
+      color: #b02a37;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin: 4px 0;
     }
 
     .extra-links {
       text-align: center;
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 0.9rem;
+      line-height: 1.7;
     }
 
     .extra-links a {
@@ -132,74 +127,73 @@
     }
 
     @media (max-width: 480px) {
-      .register-card {
-        padding: 25px 20px;
-      }
+      .register-card { padding: 25px 20px; }
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-20px); }
+      from { opacity: 0; transform: translateY(-14px); }
       to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
-
 <body>
 
 <div class="register-card">
-  <h2>Create Account ✨</h2>
+  <h2>Create Account</h2>
 
   <form action="{% url 'register' %}" method="post">
     {% csrf_token %}
 
     <div class="input-field">
-      <label>First Name</label>
-      <input type="text" name="first_name" required>
+      <label for="firstNameInput">First Name</label>
+      <input type="text" id="firstNameInput" name="first_name" value="{{ form_data.first_name|default:'' }}" required>
     </div>
 
     <div class="input-field">
-      <label>Last Name</label>
-      <input type="text" name="last_name" required>
+      <label for="lastNameInput">Last Name</label>
+      <input type="text" id="lastNameInput" name="last_name" value="{{ form_data.last_name|default:'' }}" required>
     </div>
 
     <div class="input-field">
-      <label>Username</label>
-      <input type="text" name="username" required>
+      <label for="usernameInput">Username</label>
+      <input type="text" id="usernameInput" name="username" value="{{ form_data.username|default:'' }}" required>
     </div>
 
     <div class="input-field">
-      <label>Email</label>
-      <input type="email" name="email" required>
+      <label for="emailInput">Email</label>
+      <input type="email" id="emailInput" name="email" value="{{ form_data.email|default:'' }}" required>
     </div>
 
     <div class="input-field">
-      <label>Password</label>
+      <label for="password">Password (min 8 chars)</label>
       <div class="password-wrapper">
-        <input type="password" id="password" name="password" required onkeyup="checkStrength()">
-        <span class="toggle-password" onclick="togglePassword('password', this)">Show</span>
+        <input type="password" id="password" name="password" minlength="8" required onkeyup="checkStrength()">
+        <button type="button" class="toggle-password" onclick="togglePassword('password', this)">Show</button>
       </div>
       <div id="strength" class="strength"></div>
     </div>
 
     <div class="input-field">
-      <label>Confirm Password</label>
+      <label for="password2">Confirm Password</label>
       <div class="password-wrapper">
-        <input type="password" id="password2" name="password2" required>
-        <span class="toggle-password" onclick="togglePassword('password2', this)">Show</span>
+        <input type="password" id="password2" name="password2" minlength="8" required onkeyup="checkMatch()">
+        <button type="button" class="toggle-password" onclick="togglePassword('password2', this)">Show</button>
       </div>
+      <div id="matchHint" class="strength"></div>
     </div>
 
     <button type="submit" class="register-btn">Register</button>
   </form>
 
-  <div class="messages">
+  <div class="messages" role="status">
     {% for message in messages %}
-      <h3>{{ message }}</h3>
+      <p>{{ message }}</p>
     {% endfor %}
   </div>
 
   <div class="extra-links">
-    Already have an account? <a href="/login">Login</a>
+    Already have an account? <a href="{% url 'login' %}">Login</a><br>
+    <a href="{% url 'index' %}">&larr; Back to Home</a>
   </div>
 </div>
 
@@ -218,9 +212,12 @@
   function checkStrength() {
     const pwd = document.getElementById("password").value;
     const strength = document.getElementById("strength");
-
-    if (pwd.length < 6) {
-      strength.textContent = "Weak password";
+    if (!pwd) {
+      strength.textContent = "";
+      return;
+    }
+    if (pwd.length < 8) {
+      strength.textContent = "Too short (minimum 8 characters)";
       strength.className = "strength weak";
     } else if (pwd.match(/[A-Z]/) && pwd.match(/[0-9]/)) {
       strength.textContent = "Strong password";
@@ -228,6 +225,24 @@
     } else {
       strength.textContent = "Medium strength";
       strength.className = "strength medium";
+    }
+    checkMatch();
+  }
+
+  function checkMatch() {
+    const pwd = document.getElementById("password").value;
+    const pwd2 = document.getElementById("password2").value;
+    const hint = document.getElementById("matchHint");
+    if (!pwd2) {
+      hint.textContent = "";
+      return;
+    }
+    if (pwd === pwd2) {
+      hint.textContent = "Passwords match";
+      hint.className = "strength strong";
+    } else {
+      hint.textContent = "Passwords do not match";
+      hint.className = "strength weak";
     }
   }
 </script>

@@ -1,36 +1,22 @@
 {% load static %}
-{% static "images" as baseUrl %}
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Museum</title>
+    <title>Ciphers Museum — Chatbot Ticketing System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{% static 'style.css' %}">
-    <link rel="stylesheet" href="{% static 'Blog.html' %}">
-    <link rel="stylesheet" href="{% static 'Booking_guide.html' %}">
-    <link rel="stylesheet" href="{% static 'Cacellation.html' %}">
-    <link rel="stylesheet" href="{% static 'carrer.html' %}">
-    <link rel="stylesheet" href="{% static 'FAQ.html' %}">
-    <link rel="stylesheet" href="{% static 'mission.html' %}">
-    <link rel="stylesheet" href="{% static 'partnership.html' %}">
-    <link rel="stylesheet" href="{% static 'privacy.html' %}">
-    <link rel="stylesheet" href="{% static 'site_map.html' %}">
-    <link rel="stylesheet" href="{% static 'our_terms.html' %}">
-    <link rel="stylesheet" href="{% static 'Newsletter.html' %}">
-    <link rel="stylesheet" href="{% static 'gallery.html' %}">
-    <link rel="stylesheet" href="{% static 'offers.html' %}">
-    <link rel="stylesheet" href= "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" >
-
 </head>
 <body>
+    {% include 'partials/messages.html' %}
+
     <!-- home section starts here  -->
     <section class="home" id="home">
         <div class="home-box">
             <nav>
                 <div class="logo bars">
-                    <div class="bar">
+                    <div class="bar" role="button" tabindex="0" aria-label="Open menu">
                         <i class="fa fa-bars"></i>
                     </div>
                     <h3>
@@ -38,25 +24,31 @@
                     </h3>
                 </div>
                 <div class="menu">
-                    <div class="close">
-                        <i class="fa fa-close"></i>
+                    <div class="close" role="button" tabindex="0" aria-label="Close menu">
+                        <i class="fa fa-times"></i>
                     </div>
                     <ul>
-                        <li><a href= "{% url 'index' %}">Home</a></li>
-                        <li><a href="{% url 'About' %}">about</a></li>
-                        <li><a href="{% url 'time' %}">timing</a></li>
+                        <li><a href="{% url 'index' %}">Home</a></li>
+                        <li><a href="{% url 'About' %}">About</a></li>
+                        <li><a href="{% url 'time' %}">Timing</a></li>
                         <li><a href="{% url 'exhibit' %}">Exhibition</a></li>
                         <li><a href="{% url 'event' %}">Events</a></li>
+                        <li><a href="{% url 'book_ticket' %}">Book Tickets</a></li>
+                        {% if user.is_authenticated %}
+                        <li><a href="{% url 'my_bookings' %}">My Bookings</a></li>
+                        {% endif %}
                     </ul>
                 </div>
                 <div class="login">
-                    {% if user.is_authenticated %}
-                    <li>Hello, {{user.first_name}}</li>
-                    <a href="{% url 'logout' %}">Logout</a>
-                    {% else %}
-                    <a href="{% url 'register' %}" style="margin-right: 15px;">Register</a>
-                    <a href="{% url 'login' %}">login</a>
-                    {% endif %}
+                    <ul>
+                        {% if user.is_authenticated %}
+                        <li class="user-greeting">Hello, {{ user.first_name|default:user.username }}</li>
+                        <li><a href="{% url 'logout' %}" class="nav-cta">Logout</a></li>
+                        {% else %}
+                        <li><a href="{% url 'register' %}">Register</a></li>
+                        <li><a href="{% url 'login' %}" class="nav-cta">Login</a></li>
+                        {% endif %}
+                    </ul>
                 </div>
             </nav>
 
@@ -65,61 +57,46 @@
                 <h1>let's embark on your journey through History</h1>
                 <p>Embark on an unforgettable journey through art and history—our chatbot is your personal guide, ready to assist with everything from ticket booking to exhibit recommendations</p>
 
-                <div class="search">
-                    <i class="fa fa-search"></i>
-                    <input type="text" id="searchInput" placeholder="your jouney begins with a search..." style="color: antiquewhite;">
-                    <button onclick="searchNow()">search</button>
-                    <script>
-                        function searchNow() {
-                            let query = document.getElementById("searchInput").value.trim().toLowerCase();
-
-                            let pages = {
-                                "about": "About/",
-                                "timing": "time/",
-                                "exhibition": "exhibit/",
-                                "events": "event/"
-                            }
-                            if(pages[query]) {
-                                window.location.href = pages[query];
-                            } else {
-                                alert("Pages not found! Try: home, about contact , services");
-                            }
-                        }
-                    </script>
-
-                </div>
+                <form class="search" id="heroSearchForm" onsubmit="return searchNow(event);">
+                    <i class="fa fa-search" aria-hidden="true"></i>
+                    <input type="text" id="searchInput" placeholder="Search pages (e.g., events, timing, book, offers, faq)...">
+                    <button type="submit">Search</button>
+                </form>
+                <div class="search-feedback" id="searchFeedback" role="status" aria-live="polite"></div>
             </div>
         </div>
     </section>
     <!-- home section ends here  -->
-  
 
-    <!-- travel section starts here--> 
-        <section class="Museum">
-            <div class="container">
-                <div class="box box1" style="display: flex;">
+    <!-- travel/features section starts here-->
+    <section class="travel">
+        <div class="container">
+            <div class="box box1">
+                <div class="feature-icon"><i class="fa fa-robot" aria-hidden="true"></i></div>
+                <div class="content">
+                    <h4>AI Chatbot Guide</h4>
+                    <p>Chat anytime with TickkkBot at the bottom-right corner for museum hours, ticket pricing, event schedules, and instant booking guidance.</p>
                 </div>
-
             </div>
             <div class="box box2">
-                <img src="" alt="">
+                <div class="feature-icon"><i class="fa fa-ticket" aria-hidden="true"></i></div>
                 <div class="content">
                     <h4>Streamlined User Experience</h4>
-                    <p>The chatbot simplifies the ticketing process by offering a conversational and intuitive interface, reducing the steps required for booking and providing quick responses.</p>
+                    <p>Book General Admission, Exhibition passes, or Special Event tickets in seconds and manage your reservations from your personal dashboard.</p>
                 </div>
             </div>
             <div class="box box3">
-                <img src="" alt="">
+                <div class="feature-icon"><i class="fa fa-clock" aria-hidden="true"></i></div>
                 <div class="content">
                     <h4>Instant Information</h4>
-                    <p>Get instant answers to frequently asked questions, such as museum hours, ticket prices, current exhibitions, and special events. No need to wait or search through the website.</p>
+                    <p>Get instant answers to frequently asked questions, such as museum hours, ticket prices, current exhibitions, and special events.</p>
                 </div>
             </div>
         </div>
     </section>
-    <!-- Museum section ends here  -->
+    <!-- travel/features section ends here  -->
 
-    <!-- destinatons section starts here  -->
+    <!-- destinations section starts here  -->
     <section class="destinations">
         <h2 class="label">destinations</h2>
         <div class="container">
@@ -127,36 +104,36 @@
                 <h2 class="heading">city escape and nature retreats</h2>
                 <div class="content">
                     <p>Discover a wide range of exhibitions and events at our Museum, from immersive cityscape collections to serene nature retreats. Whether you're drawn to contemporary art, historical artifacts, or interactive installations, our museum offers something for everyone. Use our chatbot to easily book tickets, get personalized recommendations, and learn more about what each destination has to offer.</p>
-                    <a href="#">explore more <i class="fa fa-arrow-right"></i></a>
+                    <a href="{% url 'exhibit' %}">explore more <i class="fa fa-arrow-right"></i></a>
                 </div>
             </div>
             <div class="gallery">
                 <div class="box box1">
-                    <img src="https://www.erco.com/images/which-tasks-does-light-adopt-in-the-illumination-of-art-6494/usa-erco-which-tasks-does-light-adopt-in-the-illumination-of-art-intro-6-14.jpg#2017-06-22_15-26-10" alt="">
+                    <img src="https://www.erco.com/images/which-tasks-does-light-adopt-in-the-illumination-of-art-6494/usa-erco-which-tasks-does-light-adopt-in-the-illumination-of-art-intro-6-14.jpg#2017-06-22_15-26-10" alt="Art Gallery Exhibition">
                     <div class="text">
                         <h2>Art Gallery Exhibition</h2>
                     </div>
                 </div>
                 <div class="box box2">
-                    <img src="https://tachyonlight.com/wp-content/uploads/2021/09/0902_1.jpg" alt="">
+                    <img src="https://tachyonlight.com/wp-content/uploads/2021/09/0902_1.jpg" alt="Unique Exhibition">
                     <div class="text">
                         <h2>Unique Exhibition</h2>
                     </div>
                 </div>
                 <div class="box box3">
-                    <img src="https://images.adsttc.com/media/images/5dd7/fad5/3312/fd8e/9d00/018f/large_jpg/Alcon-Lighting-Processoffice-LNMM-51.jpg?1574435531" alt="">
+                    <img src="https://images.adsttc.com/media/images/5dd7/fad5/3312/fd8e/9d00/018f/large_jpg/Alcon-Lighting-Processoffice-LNMM-51.jpg?1574435531" alt="Architecture Exhibition">
                     <div class="text">
                         <h2>Architecture Exhibition</h2>
                     </div>
                 </div>
                 <div class="box box4">
-                    <img src="https://www.lampartners.com/wp-content/uploads/2021/07/17009_N16_weblarge-2048x1367.jpg" alt="">
+                    <img src="https://www.lampartners.com/wp-content/uploads/2021/07/17009_N16_weblarge-2048x1367.jpg" alt="Historical Artifacts Exhibition">
                     <div class="text">
                         <h2>Historical Artifacts Exhibition</h2>
                     </div>
                 </div>
                 <div class="box box5">
-                    <img src="https://wallpapercave.com/wp/wp2061133.jpg" alt="">
+                    <img src="https://wallpapercave.com/wp/wp2061133.jpg" alt="Museum Events">
                     <div class="text">
                         <h2>Events</h2>
                     </div>
@@ -164,7 +141,7 @@
             </div>
         </div>
     </section>
-    <!-- destinatons section ends here  -->
+    <!-- destinations section ends here  -->
 
     <!-- featured section starts here  -->
     <section class="featured">
@@ -172,46 +149,46 @@
             <div class="box box1">
                 <div class="first-box">
                     <h4 class="label">featured offers</h4>
-                    <h2 class="heading">unlock exclusive travel deals</h2>
+                    <h2 class="heading">unlock exclusive museum deals</h2>
                     <p>
-                        Chat with us to access special discounts on tickets, tours, and events at our Museum. Don’t miss out on limited-time offers—start saving today!
+                        Explore student discounts, family day passes, and special event bundles at Ciphers Museum. Don’t miss out on limited-time offers!
                     </p>
-                    <a href="#">show more</a>
+                    <a href="{% url 'Offers' %}">show more</a>
                     <div class="image">
-                        <img src="https://th.bing.com/th/id/R.961394d61a80a930d2092ff0b97b9e21?rik=TNvGIGhaZKXpDA&riu=http%3a%2f%2fimg1.wsimg.com%2fisteam%2fip%2fe3548808-d92d-457d-82ec-f565fd02b2e5%2fFullSizeRender+copy.jpg&ehk=H5K8fO7B0YEg8Kx%2beIlef9kktBjtjmezDxEa%2b5iyGUs%3d&risl=&pid=ImgRaw&r=0" alt="">
+                        <img src="https://th.bing.com/th/id/R.961394d61a80a930d2092ff0b97b9e21?rik=TNvGIGhaZKXpDA&riu=http%3a%2f%2fimg1.wsimg.com%2fisteam%2fip%2fe3548808-d92d-457d-82ec-f565fd02b2e5%2fFullSizeRender+copy.jpg&ehk=H5K8fO7B0YEg8Kx%2beIlef9kktBjtjmezDxEa%2b5iyGUs%3d&risl=&pid=ImgRaw&r=0" alt="Featured Offer">
                     </div>
                 </div>
             </div>
             <div class="box box2">
-                <img src="https://veronews.com/wp-content/uploads/2023/12/Art-After-Dark_2022-The-Astronaut-by-Olga-Guse--scaled.jpg" alt="">
+                <img src="https://veronews.com/wp-content/uploads/2023/12/Art-After-Dark_2022-The-Astronaut-by-Olga-Guse--scaled.jpg" alt="Art After Dark">
                 <div class="content">
                     <h2>Art After Dark</h2>
-                    <p>place, city</p>
+                    <p>Main Gallery, Ciphers Museum</p>
                     <div class="review-and-idr">
-                        <div class="review"><i class="fa fa-star"></i> 4.9 | 853 review</div>
-                        <p>inr 343.000</p>
+                        <div class="review"><i class="fa fa-star"></i> 4.9 | 853 reviews</div>
+                        <p>INR 350</p>
                     </div>
                 </div>
             </div>
             <div class="box box3">
-                <img src="https://www.911memorial.org/sites/default/files/paragraph/image/2019-10/JL_WEBTUES1008_03.jpg" alt="">
+                <img src="https://www.911memorial.org/sites/default/files/paragraph/image/2019-10/JL_WEBTUES1008_03.jpg" alt="Whispers of the past">
                 <div class="content">
-                    <h2>Whispers of the past</h2>
-                    <p>place,city</p>
+                    <h2>Whispers of the Past</h2>
+                    <p>Heritage Wing, Ciphers Museum</p>
                     <div class="review-and-idr">
-                        <div class="review"><i class="fa fa-star"></i> 4.9 | 853 review</div>
-                        <p>inr 343.000</p>
+                        <div class="review"><i class="fa fa-star"></i> 4.9 | 853 reviews</div>
+                        <p>INR 200</p>
                     </div>
                 </div>
             </div>
             <div class="box box4">
-                <img src="https://www.pomona.edu/museum/sites/default/files/styles/header_xl/public/2021-02/IBG_6205.jpg?h=41f55a5b&itok=BguhhNh2" alt="">
+                <img src="https://www.pomona.edu/museum/sites/default/files/styles/header_xl/public/2021-02/IBG_6205.jpg?h=41f55a5b&itok=BguhhNh2" alt="Behind the Canvas">
                 <div class="content">
                     <h2>Behind the Canvas</h2>
-                    <p>place,city</p>
+                    <p>Modern Hall, Ciphers Museum</p>
                     <div class="review-and-idr">
-                        <div class="review"><i class="fa fa-star"></i> 4.9 | 853 review</div>
-                        <p>inr 343.000</p>
+                        <div class="review"><i class="fa fa-star"></i> 4.9 | 853 reviews</div>
+                        <p>INR 150</p>
                     </div>
                 </div>
             </div>
@@ -225,70 +202,70 @@
             <h4 class="label">Patron voices</h4>
             <h2 class="heading">Attendee voices</h2>
             <p class="paragraph">
-                real stories from our sdenturours community
+                Real stories from our adventurous museum community
             </p>
         </div>
 
         <div class="voices">
             <div class="voice box1">
                 <div class="profile">
-                    <img src="https://i.pinimg.com/564x/7b/c2/2b/7bc22bc8016f78940445a01ee6f0eb78.jpg" alt="">
+                    <img src="https://i.pinimg.com/564x/7b/c2/2b/7bc22bc8016f78940445a01ee6f0eb78.jpg" alt="Kavya Kakkar">
                     <div class="detail">
                         <li>Kavya Kakkar</li>
                         <li>Gallery Enthusiast</li>
                     </div>
                 </div>
-                <p>"Loved the interactive displays, especially in the art section! It made the experience more engaging for both kids and adults"</p>
+                <p>"Loved the interactive displays, especially in the art section! It made the experience more engaging for both kids and adults."</p>
             </div>
             <div class="voice box2">
                 <div class="profile">
-                    <img src="https://i.pinimg.com/564x/d4/2b/8b/d42b8bc67980e24d3a8c0177a40c41cf.jpg" alt="">
+                    <img src="https://i.pinimg.com/564x/d4/2b/8b/d42b8bc67980e24d3a8c0177a40c41cf.jpg" alt="Om Dubey">
                     <div class="detail">
                         <li>Om Dubey</li>
                         <li>Cultural Voyager</li>
                     </div>
                 </div>
-                <p>"The exhibits were fascinating and well-curated, but the signage was a bit confusing in some sections"</p>
+                <p>"The exhibits were fascinating and well-curated, and the digital museum guide made exploring each section effortless."</p>
             </div>
             <div class="voice box3">
                 <div class="profile">
-                    <img src="https://i.pinimg.com/564x/da/c5/09/dac5097f3cc18d95e4581ab91580282e.jpg" alt="">
+                    <img src="https://i.pinimg.com/564x/da/c5/09/dac5097f3cc18d95e4581ab91580282e.jpg" alt="Nidhir Sambhare">
                     <div class="detail">
                         <li>Nidhir Sambhare</li>
-                        <li>traveler</li>
+                        <li>Traveler</li>
                     </div>
                 </div>
-                <p>"The museum was beautiful, but it felt crowded at times, making it hard to fully enjoy the exhibits"</p>
+                <p>"The museum architecture is breathtaking, and pre-booking our entry slots online saved us so much time at the gate."</p>
             </div>
             <div class="voice box4">
                 <div class="profile">
-                    <img src="https://i.pinimg.com/564x/cd/ee/0c/cdee0cc151cf70cdc587e55168b4f0a9.jpg" alt="">
+                    <img src="https://i.pinimg.com/564x/cd/ee/0c/cdee0cc151cf70cdc587e55168b4f0a9.jpg" alt="Rudra Kumar">
                     <div class="detail">
                         <li>Rudra Kumar</li>
                         <li>Cultural Voyager</li>
                     </div>
                 </div>
-                <p>"I appreciated the detailed information on the history of the pieces. However, more seating areas throughout the museum would have been helpful"</p>
+                <p>"I appreciated the detailed information on the history of the pieces. A must-visit destination for heritage lovers."</p>
             </div>
             <div class="voice box5">
                 <div class="profile">
-                    <img src="https://i.pinimg.com/564x/77/b2/2d/77b22dd8e46db6bbdad0b39af2f09107.jpg" alt="">
+                    <img src="https://i.pinimg.com/564x/77/b2/2d/77b22dd8e46db6bbdad0b39af2f09107.jpg" alt="Sankalp Kumar">
                     <div class="detail">
                         <li>Sankalp Kumar</li>
-                        <li>traveler</li>
+                        <li>Traveler</li>
                     </div>
                 </div>
-                <p>"The temporary exhibition was incredible! I’d definitely come back for more events like this in the future"</p>
+                <p>"The temporary exhibition was incredible! I’d definitely come back for more events like this in the future."</p>
             </div>
             <div class="voice box6">
                 <div class="profile">
-                    <img src="https://i.pinimg.com/564x/a3/84/7e/a3847ea433a7ed7b4d830bd7e216cf7b.jpg" alt="">
+                    <img src="https://i.pinimg.com/564x/a3/84/7e/a3847ea433a7ed7b4d830bd7e216cf7b.jpg" alt="Prince Tiwari">
                     <div class="detail">
                         <li>Prince Tiwari</li>
-                        <li>traveler</li>
+                        <li>Traveler</li>
                     </div>
                 </div>
-                <p>"The staff was very friendly and knowledgeable, but I think the entry process could be streamlined to reduce waiting times"</p>
+                <p>"The staff was very friendly and knowledgeable, and booking online with instant reference confirmation made entry super smooth."</p>
             </div>
         </div>
     </section>
@@ -300,44 +277,46 @@
         <h2 class="heading">latest article</h2>
         <div class="container">
             <div class="latest-article">
-                <a href="https://www.lonelyplanet.com/articles/best-offbeat-museums-in-india"><img src="https://knightfoundation.org/wp-content/uploads/2019/11/American-Museum-of-Natrual-History-.jpg?resize=768" alt=""></a>
+                <a href="https://www.lonelyplanet.com/articles/best-offbeat-museums-in-india" target="_blank" rel="noopener noreferrer">
+                    <img src="https://knightfoundation.org/wp-content/uploads/2019/11/American-Museum-of-Natrual-History-.jpg?resize=768" alt="10 best museums in India">
+                </a>
                 <p>destination discovery</p>
                 <h3>10 best museum in india</h3>
                 <div class="author">
-                    <img src="https://i.pinimg.com/564x/c1/bd/7d/c1bd7d1590830db95841f8ca6f6e9e3e.jpg" alt="">
+                    <img src="https://i.pinimg.com/564x/c1/bd/7d/c1bd7d1590830db95841f8ca6f6e9e3e.jpg" alt="Author">
                     <p>snow - 9 min read</p>
                 </div>
             </div>
             <div class="more-article">
                 <div class="box box1">
                     <div class="image">
-                        <img src="https://i.pinimg.com/564x/a6/ff/f0/a6fff04586a9b6392d7a571d84565b40.jpg" alt="">
+                        <img src="https://i.pinimg.com/564x/a6/ff/f0/a6fff04586a9b6392d7a571d84565b40.jpg" alt="Young Explorers">
                     </div>
                     <div class="text">
                         <h3>
-                            <a href="https://timberroot.com/adventure-blog/creative-discovery-museum-where-learning-meets-fun-in-chattanooga/">Adventure Awaits: New Immersive Wonderland Opens for Young Explorers</a>
+                            <a href="https://timberroot.com/adventure-blog/creative-discovery-museum-where-learning-meets-fun-in-chattanooga/" target="_blank" rel="noopener noreferrer">Adventure Awaits: New Immersive Wonderland Opens for Young Explorers</a>
                         </h3>
                         <li>family travel - 7 min read</li>
                     </div>
                 </div>
                 <div class="box box2">
                     <div class="image">
-                        <img src="https://i.pinimg.com/564x/67/82/8a/67828acfc500260b147194c197b7ecea.jpg" alt="">
+                        <img src="https://i.pinimg.com/564x/67/82/8a/67828acfc500260b147194c197b7ecea.jpg" alt="Cultural Heritage">
                     </div>
                     <div class="text">
                         <h3>
-                            <a href="https://tjwasden.org/the-role-of-museums-in-preserving-cultural-heritage/"> Role of Museum in preserving culture and educating society</a>
+                            <a href="https://tjwasden.org/the-role-of-museums-in-preserving-cultural-heritage/" target="_blank" rel="noopener noreferrer">Role of Museum in preserving culture and educating society</a>
                         </h3>
-                        <li>travel and world- 5 min</li>
+                        <li>travel and world - 5 min</li>
                     </div>
                 </div>
                 <div class="box box3">
                     <div class="image">
-                        <img src="https://i.pinimg.com/564x/e3/6b/ff/e36bffb3686964dd7b2afff1506afa2b.jpg" alt="">
+                        <img src="https://i.pinimg.com/564x/e3/6b/ff/e36bffb3686964dd7b2afff1506afa2b.jpg" alt="Affordable museum tips">
                     </div>
                     <div class="text">
                         <h3>
-                            <a href="https://museumenvironments.com/planning-the-affordable-museum-exhibit-9-tips/" >on budget: tips for affordable exhibitions visit </a>
+                            <a href="https://museumenvironments.com/planning-the-affordable-museum-exhibit-9-tips/" target="_blank" rel="noopener noreferrer">on budget: tips for affordable exhibitions visit</a>
                         </h3>
                         <li>budget - 7 min read</li>
                     </div>
@@ -353,53 +332,100 @@
             <div class="container">
                 <div class="detail">
                     <h3>Ciphers</h3>
-                    <p>Embark on an unforgettable journey through art and history—our chatbot is your personal guide, ready to assist with everything from ticket booking to exhibit recommendations</p>
+                    <p>Embark on an unforgettable journey through art and history—our chatbot is your personal guide, ready to assist with everything from ticket booking to exhibit recommendations.</p>
                     <h5>get in touch</h5>
-                    <a href="#">kk234@gmail.com</a>
+                    <a href="mailto:support@ciphersmuseum.com">support@ciphersmuseum.com</a>
                     <div class="social">
-                        <a href="#"><i class="fa fa-linkedin-square"></i></a>
-                        <a href="#"><i class="fa fa-facebook-square"></i></a>
-                        <a href="#"><i class="fa fa-twitter-square"></i></a>
+                        <a href="{% url 'About' %}" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="{% url 'About' %}" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="{% url 'About' %}" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
                     </div>
                 </div>
                 <div class="about-us">
                     <h4>About us</h4>
-                    <li><a href="About/">about us</a></li>
-                    <li><a href="our_terms/">our term</a></li>
-                    <li><a href="carrer/">careers</a></li>
-                    <li><a href="mission/">mission and values</a></li>
-                    <li><a href="partnerships/">partnerships</a></li>
+                    <li><a href="{% url 'About' %}">about us</a></li>
+                    <li><a href="{% url 'our_terms' %}">our terms</a></li>
+                    <li><a href="{% url 'carrer' %}">careers</a></li>
+                    <li><a href="{% url 'mission' %}">mission and values</a></li>
+                    <li><a href="{% url 'partnerships' %}">partnerships</a></li>
                 </div>
                 <div class="about-us">
                     <h4>help</h4>
                     <li><a href="{% url 'FAQ' %}">FAQ</a></li>
                     <li><a href="{% url 'booking_guide' %}">booking guide</a></li>
-                    <li><a href="Cacellation/">cancellation policy</a></li>
-                    <li><a href="site_map/">site map</a></li>
+                    <li><a href="{% url 'Cacellation' %}">cancellation policy</a></li>
+                    <li><a href="{% url 'site_map' %}">site map</a></li>
                 </div>
                 <div class="about-us">
                     <h4>Resources</h4>
-                    <li><a href="Newsletter/">newsletter</a></li>
-                    <li><a href="Blog/">blog</a></li>
-                    <li><a href="Gallery/">gallery</li>
-                    <li><a href="Offers/">offers</a></li>
+                    <li><a href="{% url 'Newsletter' %}">newsletter</a></li>
+                    <li><a href="{% url 'Blog' %}">blog</a></li>
+                    <li><a href="{% url 'Gallery' %}">gallery</a></li>
+                    <li><a href="{% url 'Offers' %}">offers</a></li>
                 </div>
             </div>
 
             <div class="copyright">
                 <div>
-                    &copy;2024 - Ciphers, inc, all rights reserved
+                    &copy; 2025 Ciphers Museum, all rights reserved
                 </div>
                 <div>
-                    <a href="our_terms/">term & conditions</a>
-                    <a href="Privacy/">privacy policy</a>
+                    <a href="{% url 'our_terms' %}">terms &amp; conditions</a>
+                    <a href="{% url 'Privacy' %}">privacy policy</a>
                 </div>
             </div>
         </section>
     </footer>
     <!-- footer section ends here  -->
-    <script src= "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js" integrity="sha512-EZI2cBcGPnmR89wTgVnN3602Yyi7muWo8y1B3a8WmIv1J9tYG+udH4LvmYjLiGp37yHB7FfaPBo8ly178m9g4Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script>
+        function searchNow(event) {
+            if (event) event.preventDefault();
+            const query = document.getElementById("searchInput").value.trim().toLowerCase();
+            const feedback = document.getElementById("searchFeedback");
+
+            const routes = [
+                { keywords: ["home", "index", "main"], url: "{% url 'index' %}" },
+                { keywords: ["about", "museum", "history"], url: "{% url 'About' %}" },
+                { keywords: ["timing", "time", "hours", "open", "schedule"], url: "{% url 'time' %}" },
+                { keywords: ["exhibition", "exhibit", "exhibits", "art"], url: "{% url 'exhibit' %}" },
+                { keywords: ["event", "events"], url: "{% url 'event' %}" },
+                { keywords: ["book", "ticket", "tickets", "reserve", "booking"], url: "{% url 'book_ticket' %}" },
+                { keywords: ["my bookings", "bookings", "dashboard", "status"], url: "{% url 'my_bookings' %}" },
+                { keywords: ["offer", "offers", "discount", "deal"], url: "{% url 'Offers' %}" },
+                { keywords: ["faq", "help", "questions"], url: "{% url 'FAQ' %}" },
+                { keywords: ["guide", "booking guide"], url: "{% url 'booking_guide' %}" },
+                { keywords: ["cancel", "cancellation", "refund"], url: "{% url 'Cacellation' %}" },
+                { keywords: ["gallery", "photos"], url: "{% url 'Gallery' %}" },
+                { keywords: ["blog", "articles"], url: "{% url 'Blog' %}" },
+                { keywords: ["newsletter", "subscribe"], url: "{% url 'Newsletter' %}" },
+                { keywords: ["career", "careers", "jobs"], url: "{% url 'carrer' %}" },
+                { keywords: ["mission", "values"], url: "{% url 'mission' %}" },
+                { keywords: ["partner", "partnerships"], url: "{% url 'partnerships' %}" },
+                { keywords: ["terms", "conditions"], url: "{% url 'our_terms' %}" },
+                { keywords: ["privacy", "policy"], url: "{% url 'Privacy' %}" },
+                { keywords: ["sitemap", "site map", "map"], url: "{% url 'site_map' %}" }
+            ];
+
+            if (!query) {
+                feedback.textContent = "Please type a topic such as events, timing, exhibition, book, offers, or faq.";
+                feedback.style.display = "inline-block";
+                return false;
+            }
+
+            const match = routes.find((r) => r.keywords.some((k) => query === k || query.includes(k) || k.includes(query)));
+            if (match) {
+                window.location.href = match.url;
+                return false;
+            }
+
+            feedback.textContent = "No direct page matched. Try: about, timing, exhibition, events, book, offers, or ask TickkkBot below!";
+            feedback.style.display = "inline-block";
+            return false;
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js" integrity="sha512-EZI2cBcGPnmR89wTgVnN3602Yyi7muWo8y1B3a8WmIv1J9tYG+udH4LvmYjLiGp37yHB7FfaPBo8ly178m9g4Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js" integrity="sha512-OzC82YiH3UmMMs6Ydd9f2i7mS+UFL5f977iIoJ6oy07AJT+ePds9QOEtqXztSH29Nzua59fYS36knmMcv79GOg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="{% static 'script.js' %}"></script>
+    {% include 'partials/chatbot_widget.html' %}
 </body>
 </html>

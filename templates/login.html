@@ -4,12 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login</title>
+  <title>Login | Ciphers Museum</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -25,22 +23,20 @@
     .login-card {
       background: #fff;
       width: 100%;
-      max-width: 360px;
+      max-width: 380px;
       border-radius: 20px;
-      padding: 40px 35px;
+      padding: 36px 32px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-      animation: fadeIn 0.8s ease-in-out;
+      animation: fadeIn 0.6s ease-in-out;
     }
 
     h2 {
       text-align: center;
-      margin-bottom: 15px;
+      margin-bottom: 18px;
       color: #333;
     }
 
-    .input-field {
-      margin-bottom: 14px;
-    }
+    .input-field { margin-bottom: 14px; }
 
     label {
       font-weight: 600;
@@ -50,9 +46,7 @@
       margin-bottom: 6px;
     }
 
-    .password-wrapper {
-      position: relative;
-    }
+    .password-wrapper { position: relative; }
 
     input[type="text"],
     input[type="password"] {
@@ -80,6 +74,9 @@
       color: #5563DE;
       font-weight: 600;
       user-select: none;
+      background: none;
+      border: none;
+      padding: 0;
     }
 
     .options {
@@ -87,14 +84,19 @@
       justify-content: space-between;
       align-items: center;
       font-size: 0.85rem;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .options label {
       font-weight: normal;
       margin: 0;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
+
+    .options a { color: #5563DE; text-decoration: none; }
 
     .login-btn {
       margin-top: 15px;
@@ -110,25 +112,24 @@
       transition: 0.3s;
     }
 
-    .login-btn:hover {
-      background: #4052c5;
-    }
+    .login-btn:hover { background: #4052c5; }
 
-    .messages {
-      text-align: center;
-      margin-top: 8px;
-    }
+    .messages { text-align: center; margin-top: 10px; }
 
-    .messages h3 {
-      color: red;
+    .messages p {
+      color: #b02a37;
       font-size: 0.9rem;
+      font-weight: 600;
       margin: 4px 0;
     }
 
+    .messages p.success { color: #155736; }
+
     .extra-links {
       text-align: center;
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 0.9rem;
+      line-height: 1.7;
     }
 
     .extra-links a {
@@ -138,67 +139,60 @@
     }
 
     @media (max-width: 480px) {
-      .login-card {
-        padding: 25px 20px;
-        border-radius: 15px;
-      }
-
-      h2 {
-        font-size: 1.5rem;
-      }
-
-      input {
-        padding: 10px;
-        font-size: 0.95rem;
-      }
+      .login-card { padding: 25px 20px; border-radius: 15px; }
+      h2 { font-size: 1.5rem; }
+      input[type="text"], input[type="password"] { padding: 10px; font-size: 0.95rem; }
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-20px); }
+      from { opacity: 0; transform: translateY(-14px); }
       to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
-
 <body>
 
 <div class="login-card">
-  <h2>Welcome Back 👋</h2>
+  <h2>Welcome Back</h2>
 
   <form action="{% url 'login' %}" method="post">
     {% csrf_token %}
+    {% if next %}
+      <input type="hidden" name="next" value="{{ next }}">
+    {% endif %}
 
     <div class="input-field">
-      <label>Username</label>
-      <input type="text" name="username" placeholder="Enter username" required>
+      <label for="usernameInput">Username or Email</label>
+      <input type="text" id="usernameInput" name="username" value="{{ username|default:'' }}" placeholder="Enter username or email" required>
     </div>
 
     <div class="input-field">
-      <label>Password</label>
+      <label for="password">Password</label>
       <div class="password-wrapper">
         <input type="password" id="password" name="password" placeholder="Enter password" required>
-        <span class="toggle-password" onclick="togglePassword()">Show</span>
+        <button type="button" class="toggle-password" onclick="togglePassword()">Show</button>
       </div>
 
       <div class="options">
         <label>
           <input type="checkbox" name="remember_me"> Remember me
         </label>
-        <a href="#">Forgot password?</a>
+        <a href="{% url 'forgot_password' %}">Forgot password?</a>
       </div>
     </div>
 
     <button type="submit" class="login-btn">Login</button>
   </form>
 
-  <div class="messages">
+  <div class="messages" role="status">
     {% for message in messages %}
-      <h3>{{ message }}</h3>
+      <p class="{{ message.tags }}">{{ message }}</p>
     {% endfor %}
   </div>
 
   <div class="extra-links">
-    Don’t have an account? <a href="/register">Register</a>
+    Don’t have an account? <a href="{% url 'register' %}">Register</a><br>
+    <a href="{% url 'index' %}">&larr; Back to Home</a>
   </div>
 </div>
 
@@ -206,7 +200,6 @@
   function togglePassword() {
     const pwd = document.getElementById("password");
     const toggle = document.querySelector(".toggle-password");
-
     if (pwd.type === "password") {
       pwd.type = "text";
       toggle.innerText = "Hide";

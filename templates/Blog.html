@@ -4,55 +4,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Historical Blog</title>
-
+  <title>Historical Blog | Ciphers Museum</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="{% static 'style.css' %}">
-
   <style>
     body {
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Poppins', "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
       margin: 0;
       padding: 0;
       background: #f9f9fb;
       color: #333;
     }
-
-    /* NAV FIX */
-    nav {
-      width: 100%;
-      padding: 15px 30px;
-      background: #ffffff;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-    nav ul { display: flex; gap: 20px; list-style: none; }
-    nav ul li a { text-decoration: none; color: #333; font-weight: 600; }
-    nav ul li a:hover { color: #2575fc; }
-
     header {
       background: linear-gradient(135deg, #6a11cb, #2575fc);
       color: white;
-      padding: 2rem;
+      padding: 2.5rem 1.5rem;
       text-align: center;
       border-bottom-left-radius: 20px;
       border-bottom-right-radius: 20px;
-      margin-top: 70px;
     }
-
-    .container {
+    .blog-container {
       width: 90%;
+      max-width: 1100px;
       margin: 2rem auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1.5rem;
     }
-
     .card {
       background: white;
       border-radius: 15px;
@@ -60,181 +38,144 @@
       overflow: hidden;
       transition: 0.3s ease;
     }
-    .card:hover { transform: translateY(-10px); }
-
+    .card:hover { transform: translateY(-6px); }
     .card img {
       width: 100%;
-      height: 200px;
+      height: 210px;
       object-fit: cover;
     }
-
     .card-content { padding: 1.5rem; }
+    .card-content p { color: #555; margin-top: 0.5rem; font-size: 0.95rem; }
     .card-footer {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       padding: 0 1.5rem 1.5rem;
     }
-
     .btn-read {
-      background: black;
+      display: inline-block;
+      background: #112a34;
       color: white;
-      padding: 0.5rem 1rem;
+      padding: 0.5rem 1.1rem;
       border-radius: 20px;
-      border: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .btn-read:hover { background: #02636e; }
+    .like-btn {
+      background: none;
+      border: 1px solid #f1d0d4;
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      color: #e63946;
       cursor: pointer;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-
-    .likes { color: #e63946; cursor: pointer; }
-
-    /* FOOTER */
-    footer {
-      background: #111;
-      color: white;
-      padding: 50px 20px;
-      margin-top: 40px;
-    }
-    .footer .container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 40px;
-    }
-    .footer a { color: #ccc; text-decoration: none; }
-    .footer a:hover { color: #fff; }
-    .footer li { list-style: none; margin-bottom: 8px; }
-    .social i { font-size: 22px; margin-right: 8px; }
-
-    .copyright {
-      text-align: center;
-      margin-top: 30px;
-      font-size: 14px;
-      border-top: 1px solid #444;
-      padding-top: 15px;
+    .like-btn.liked {
+      background: #e63946;
+      color: #ffffff;
+      border-color: #e63946;
     }
   </style>
 </head>
 <body>
+  {% include 'partials/subpage_nav.html' %}
 
-<!-- ✅ NAVIGATION BAR ADDED -->
-<section class="home" id="home">
-        <div class="home-box">
-            <nav>
-                <div class="logo bars">
-                    <div class="bar">
-                        <i class="fa fa-bars"></i>
-                    </div>
-                    <h3><a href="{% url 'index' %}">Ciphers</a></h3>
-                </div>
-                <div class="menu">
-                    <div class="close">
-                        <i class="fa fa-close"></i>
-                    </div>
-                    <ul>
-                        <li><a href= "{% url 'index' %}">Home</a></li>
-                        <li><a href="{% url 'About' %}">about</a></li>
-                        <li><a href="{% url 'time' %}">timing</a></li>
-                        <li><a href="{% url 'exhibit' %}">Exhibition</a></li>
-                        <li><a href="{% url 'event' %}">Events</a></li>
-                    </ul>
-                </div>
-                <div class="login">
-                    {% if user.is_authenticated %}
-                    <li>Hello, {{user.first_name}}</li>
-                    <a href="{% url 'logout' %}">Logout</a>
-                    {% else %}
-                    <a href="{% url 'register' %}" style="margin-right: 15px;">Register</a>
-                    <a href="{% url 'login' %}">login</a>
-                    {% endif %}
-                </div>
-            </nav>
+  <header>
+    <h1>Explore Our Blog</h1>
+    <p>Discover insights, heritage stories, and museum highlights.</p>
+  </header>
 
-<!-- HEADER -->
-<header>
-  <h1>Explore Our Blog</h1>
-  <p>Discover insights, stories, and the latest trends in tech and life.</p>
-</header>
-
-<!-- BLOG CARDS -->
-<div class="container">
-
-  <div class="card" data-title="The History Of India">
-    <img src="https://media.gettyimages.com/id/173990140/vector/map-of-india.jpg">
-    <div class="card-content">
-      <h2>The History Of India</h2>
+  <div class="blog-container">
+    <div class="card" data-id="india-history">
+      <img src="https://media.gettyimages.com/id/173990140/vector/map-of-india.jpg" alt="The History Of India">
+      <div class="card-content">
+        <h2>The History Of India</h2>
+        <p>Explore the cultural milestones, dynasties, and architectural heritage preserved across Indian museum collections.</p>
+      </div>
+      <div class="card-footer">
+        <a href="https://en.wikipedia.org/wiki/History_of_India" target="_blank" rel="noopener noreferrer" class="btn-read">Read More</a>
+        <button type="button" class="like-btn" data-base="120" data-key="blog_like_1"><i class="fa fa-heart"></i> <span>120</span></button>
+      </div>
     </div>
-    <div class="card-footer">
-      <a href="https://en.wikipedia.org/wiki/Special:RecentChanges" target="_blank">
-        <button class="btn-read">Read More</button>
-      </a>
-      <div class="likes"><i class="fa fa-heart"></i> <span>120</span></div>
+
+    <div class="card" data-id="father-of-nation">
+      <img src="https://i0.wp.com/www.opindia.com/wp-content/uploads/2019/05/mahatma-gandhi-a-legacy-of-peace.jpg?fit=1200%2C675&ssl=1" alt="Father of Nation">
+      <div class="card-content">
+        <h2>Father Of Nation</h2>
+        <p>A closer look at archival letters, historical artifacts, and stories honoring peace and leadership.</p>
+      </div>
+      <div class="card-footer">
+        <a href="https://en.wikipedia.org/wiki/Father_of_the_Nation" target="_blank" rel="noopener noreferrer" class="btn-read">Read More</a>
+        <button type="button" class="like-btn" data-base="95" data-key="blog_like_2"><i class="fa fa-heart"></i> <span>95</span></button>
+      </div>
     </div>
   </div>
 
-  <div class="card" data-title="Father of Nation">
-    <img src="https://i0.wp.com/www.opindia.com/wp-content/uploads/2019/05/mahatma-gandhi-a-legacy-of-peace.jpg?fit=1200%2C675&ssl=1">
-    <div class="card-content">
-      <h2>Father Of Nation</h2>
-    </div>
-    <div class="card-footer">
-      <a href="https://en.wikipedia.org/wiki/Father_of_the_Nation" target="_blank">
-        <button class="btn-read">Read More</button>
-      </a>
-      <div class="likes"><i class="fa fa-heart"></i> <span>95</span></div>
-    </div>
-  </div>
-
-</div>
-
-<!-- FOOTER ADDED -->
-<footer>
-  <section class="footer">
-    <div class="container">
-      <div class="detail">
-        <h3>Ciphers</h3>
-        <p>Embark on an unforgettable journey through art and history—our chatbot is your guide.</p>
-        <h5>Get in touch</h5>
-        <a href="#">kk234@gmail.com</a>
-
-        <div class="social">
-          <a href="#"><i class="fa fa-linkedin-square"></i></a>
-          <a href="#"><i class="fa fa-facebook-square"></i></a>
-          <a href="#"><i class="fa fa-twitter-square"></i></a>
+  <footer>
+    <section class="footer">
+      <div class="container">
+        <div class="detail">
+          <h3>Ciphers</h3>
+          <p>Embark on an unforgettable journey through art and history—our chatbot is your guide.</p>
+          <h5>Get in touch</h5>
+          <a href="mailto:support@ciphersmuseum.com">support@ciphersmuseum.com</a>
+        </div>
+        <div class="about-us">
+          <h4>About us</h4>
+          <li><a href="{% url 'About' %}">About us</a></li>
+          <li><a href="{% url 'our_terms' %}">Our terms</a></li>
+          <li><a href="{% url 'carrer' %}">Careers</a></li>
+          <li><a href="{% url 'mission' %}">Mission &amp; values</a></li>
+          <li><a href="{% url 'partnerships' %}">Partnerships</a></li>
+        </div>
+        <div class="about-us">
+          <h4>Help</h4>
+          <li><a href="{% url 'FAQ' %}">FAQ</a></li>
+          <li><a href="{% url 'booking_guide' %}">Booking guide</a></li>
+          <li><a href="{% url 'Cacellation' %}">Cancellation policy</a></li>
+          <li><a href="{% url 'site_map' %}">Site map</a></li>
+        </div>
+        <div class="about-us">
+          <h4>Resources</h4>
+          <li><a href="{% url 'Newsletter' %}">Newsletter</a></li>
+          <li><a href="{% url 'Blog' %}">Blog</a></li>
+          <li><a href="{% url 'Gallery' %}">Gallery</a></li>
+          <li><a href="{% url 'Offers' %}">Offers</a></li>
         </div>
       </div>
-
-      <div class="about-us">
-        <h4>About us</h4>
-        <li><a href="{% url 'About' %}">About us</a></li>
-        <li><a href="{% url 'our_terms' %}">Our terms</a></li>
-        <li><a href="{% url 'carrer' %}">Careers</a></li>
-        <li><a href="{% url 'mission' %}">Mission & values</a></li>
-        <li><a href="{% url 'partnerships' %}">Partnerships</a></li>
+      <div class="copyright">
+        <div>&copy; 2025 Ciphers Museum, all rights reserved</div>
+        <div>
+          <a href="{% url 'our_terms' %}">Terms &amp; Conditions</a>
+          <a href="{% url 'Privacy' %}">Privacy Policy</a>
+        </div>
       </div>
+    </section>
+  </footer>
 
-      <div class="about-us">
-        <h4>Help</h4>
-        <li><a href="{% url 'FAQ' %}">FAQ</a></li>
-        <li><a href="{% url 'booking_guide' %}">Booking guide</a></li>
-        <li><a href="{% url 'Cacellation' %}">Cancellation policy</a></li>
-        <li><a href="{% url 'site_map' %}">Site map</a></li>
-      </div>
+  <script>
+    document.querySelectorAll(".like-btn").forEach((btn) => {
+      const key = btn.dataset.key;
+      const base = parseInt(btn.dataset.base, 10) || 0;
+      const span = btn.querySelector("span");
+      const updateUI = (liked) => {
+        btn.classList.toggle("liked", liked);
+        span.textContent = String(liked ? base + 1 : base);
+      };
+      let isLiked = localStorage.getItem(key) === "1";
+      updateUI(isLiked);
+      btn.addEventListener("click", () => {
+        isLiked = !isLiked;
+        localStorage.setItem(key, isLiked ? "1" : "0");
+        updateUI(isLiked);
+      });
+    });
+  </script>
 
-      <div class="about-us">
-        <h4>Resources</h4>
-        <li><a href="{% url 'Newsletter' %}">Newsletter</a></li>
-        <li><a href="{% url 'Blog' %}">Blog</a></li>
-        <li><a href="{% url 'Gallery' %}">Gallery</a></li>
-        <li><a href="{% url 'Offers' %}">Offers</a></li>
-      </div>
-    </div>
-
-    <div class="copyright">
-      &copy;2024 - Ciphers Inc, all rights reserved  
-      <br>
-      <a href="{% url 'our_terms' %}">Terms & Conditions</a> |
-      <a href="{% url 'Privacy' %}">Privacy Policy</a>
-    </div>
-  </section>
-</footer>
-
+  {% include 'partials/chatbot_widget.html' %}
 </body>
 </html>

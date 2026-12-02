@@ -2,203 +2,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FAQ | Ciphers</title>
-    <link rel="stylesheet" href="{% static 'style.css' %}">
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #f0f7ff, #e8ecff);
-            margin: 0;
-            padding: 0;
-            color: #333;
-        }
-
-        header {
-            text-align: center;
-            padding: 40px 0 20px;
-        }
-
-        header h1 {
-            font-size: 2.3rem;
-            color: #002b80;
-        }
-
-        .faq-container {
-            max-width: 900px;
-            margin: 40px auto;
-            background: #fff;
-            border-radius: 15px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            padding: 20px 40px;
-        }
-
-        .faq-item {
-            border-bottom: 1px solid #ddd;
-            padding: 18px 0;
-        }
-
-        .faq-question {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #0047b3;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: color 0.3s ease;
-        }
-
-        .faq-question:hover {
-            color: #001f66;
-        }
-
-        .faq-answer {
-            display: none;
-            padding-top: 10px;
-            font-size: 1rem;
-            color: #444;
-            line-height: 1.6;
-        }
-
-        .faq-question::after {
-            content: '+';
-            font-size: 1.5rem;
-            color: #0047b3;
-            transition: transform 0.3s;
-        }
-
-        .faq-question.active::after {
-            content: '−';
-            transform: rotate(180deg);
-            color: #e63946;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px 0;
-            background-color: #002b80;
-            color: #fff;
-            margin-top: 60px;
-            border-radius: 10px 10px 0 0;
-        }
-
-        footer a {
-            color: #aaccff;
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
-        }
-
-        @media (max-width: 600px) {
-            .faq-container {
-                padding: 20px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ | Ciphers Museum</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f0f7ff, #e8ecff);
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      text-align: center;
+      padding: 36px 16px 12px;
+    }
+    header h1 { font-size: 2.3rem; color: #002b80; }
+    .faq-container {
+      width: 92%;
+      max-width: 900px;
+      margin: 24px auto 45px;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px 36px;
+    }
+    .faq-item {
+      border-bottom: 1px solid #ddd;
+      padding: 18px 0;
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-question {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: #0047b3;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq-question:hover { color: #001f66; }
+    .faq-answer {
+      display: none;
+      padding-top: 10px;
+      font-size: 0.98rem;
+      color: #444;
+      line-height: 1.6;
+    }
+    .faq-question::after {
+      content: '+';
+      font-size: 1.5rem;
+      color: #0047b3;
+      flex-shrink: 0;
+    }
+    .faq-question.active::after {
+      content: '−';
+      color: #e63946;
+    }
+    footer.simple-footer {
+      text-align: center;
+      padding: 28px 16px;
+      background-color: #112a34;
+      color: #fff;
+      margin-top: 50px;
+    }
+    footer.simple-footer a { color: #b4a192; text-decoration: none; }
+    footer.simple-footer a:hover { text-decoration: underline; }
+    @media (max-width: 600px) {
+      .faq-container { padding: 16px 20px; }
+    }
+  </style>
 </head>
 <body>
-    <section class="home" id="home">
-        <div class="home-box">
-            <nav>
-                <div class="logo bars">
-                    <div class="bar">
-                        <i class="fa fa-bars"></i>
-                    </div>
-                    <h3><a href="{% url 'index' %}">Ciphers</a></h3>
-                </div>
-                <div class="menu">
-                    <div class="close">
-                        <i class="fa fa-close"></i>
-                    </div>
-                    <ul>
-                        <li><a href= "{% url 'index' %}">Home</a></li>
-                        <li><a href="{% url 'About' %}">about</a></li>
-                        <li><a href="{% url 'time' %}">timing</a></li>
-                        <li><a href="{% url 'exhibit' %}">Exhibition</a></li>
-                        <li><a href="{% url 'event' %}">Events</a></li>
-                    </ul>
-                </div>
-                <div class="login">
-                    {% if user.is_authenticated %}
-                    <li>Hello, {{user.first_name}}</li>
-                    <a href="{% url 'logout' %}">Logout</a>
-                    {% else %}
-                    <a href="{% url 'register' %}" style="margin-right: 15px;">Register</a>
-                    <a href="{% url 'login' %}">login</a>
-                    {% endif %}
-                </div>
-            </nav>
+  {% include 'partials/subpage_nav.html' %}
 
+  <header>
+    <h1>Frequently Asked Questions</h1>
+    <p>Have questions? We’ve got answers to help you plan your museum visit!</p>
+  </header>
 
-    <header>
-        <h1>Frequently Asked Questions</h1>
-        <p>Have questions? We’ve got answers to help you get started!</p>
-    </header>
-
-    <div class="faq-container">
-
-        <div class="faq-item">
-            <div class="faq-question">1️⃣ How do I book tickets using your chatbot?</div>
-            <div class="faq-answer">
-                Simply start chatting with our AI assistant. It will ask for your travel details, suggest options, and help you confirm your booking instantly.
-            </div>
-        </div>
-
-        <div class="faq-item">
-            <div class="faq-question">2️⃣ Can I modify or cancel my booking?</div>
-            <div class="faq-answer">
-                Yes, go to the <a href="{% url 'Cacellation' %}">Cancellation page</a> or use your booking ID in the chatbot to make changes or request a refund.
-            </div>
-        </div>
-
-        <div class="faq-item">
-            <div class="faq-question">3️⃣ Is my payment information secure?</div>
-            <div class="faq-answer">
-                Absolutely. We use 128-bit SSL encryption and trusted payment gateways to ensure your data remains safe and private.
-            </div>
-        </div>
-
-        <div class="faq-item">
-            <div class="faq-question">4️⃣ What if I face technical issues while booking?</div>
-            <div class="faq-answer">
-                Try refreshing the page or restarting the chatbot. If the issue persists, contact our support team at <strong>support@ciphers.in</strong>.
-            </div>
-        </div>
-
-        <div class="faq-item">
-            <div class="faq-question">5️⃣ Can I subscribe to your newsletter?</div>
-            <div class="faq-answer">
-                Yes! You can join our <a href="{% url 'Newsletter' %}">Newsletter</a> to get the latest offers and travel tips directly to your inbox.
-            </div>
-        </div>
-
-        <div class="faq-item">
-            <div class="faq-question">6️⃣ Is there a mobile app available?</div>
-            <div class="faq-answer">
-                We're currently developing a mobile version of our chatbot-based ticketing system. Stay tuned for the launch announcement!
-            </div>
-        </div>
-
+  <div class="faq-container">
+    <div class="faq-item">
+      <div class="faq-question">1. How do I book museum tickets online or with the chatbot?</div>
+      <div class="faq-answer">
+        You can book directly on our <a href="{% url 'book_ticket' %}">Book Tickets</a> page, or open <strong>TickkkBot</strong> in the bottom-right corner for guided assistance with hours, pricing, and booking steps.
+      </div>
     </div>
 
-    <footer>
-        <p>© 2025 Ciphers Inc. | <a href="{% url 'Privacy' %}">Privacy Policy</a> | <a href="{% url 'our_terms' %}">Terms & Conditions</a></p>
-    </footer>
+    <div class="faq-item">
+      <div class="faq-question">2. Can I modify or cancel my booking?</div>
+      <div class="faq-answer">
+        Yes! Go to your <a href="{% url 'my_bookings' %}">My Bookings</a> dashboard to update your visit date or quantity, or cancel a reservation in line with our <a href="{% url 'Cacellation' %}">Cancellation Policy</a>.
+      </div>
+    </div>
 
-    <script>
-        const questions = document.querySelectorAll('.faq-question');
-        questions.forEach(q => {
-            q.addEventListener('click', () => {
-                q.classList.toggle('active');
-                const answer = q.nextElementSibling;
-                answer.style.display = (answer.style.display === 'block') ? 'none' : 'block';
-            });
-        });
-    </script>
+    <div class="faq-item">
+      <div class="faq-question">3. What are the museum visiting hours?</div>
+      <div class="faq-answer">
+        Check real-time visiting hours on our <a href="{% url 'time' %}">Museum Timing</a> page. Ciphers Museum is generally closed on Mondays.
+      </div>
+    </div>
 
+    <div class="faq-item">
+      <div class="faq-question">4. Do I need to print my ticket?</div>
+      <div class="faq-answer">
+        No — simply present your digital Booking Reference (e.g. <code>CM-XXXXXXXX</code>) from your My Bookings page at the museum entrance.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">5. Can I subscribe to your newsletter for special offers?</div>
+      <div class="faq-answer">
+        Yes! Join our <a href="{% url 'Newsletter' %}">Newsletter</a> to receive exhibition announcements and seasonal discount updates.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">6. What if I need additional assistance?</div>
+      <div class="faq-answer">
+        Ask TickkkBot anytime using the chat launcher below, or reach our visitor support team at <strong>support@ciphersmuseum.com</strong>.
+      </div>
+    </div>
+  </div>
+
+  <footer class="simple-footer">
+    <p>&copy; 2025 Ciphers Museum. | <a href="{% url 'Privacy' %}">Privacy Policy</a> | <a href="{% url 'our_terms' %}">Terms &amp; Conditions</a></p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.faq-question').forEach((q) => {
+      q.addEventListener('click', () => {
+        q.classList.toggle('active');
+        const answer = q.nextElementSibling;
+        answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+      });
+    });
+  </script>
+
+  {% include 'partials/chatbot_widget.html' %}
 </body>
 </html>

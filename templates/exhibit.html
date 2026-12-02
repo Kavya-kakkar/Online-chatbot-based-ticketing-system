@@ -4,161 +4,109 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Museum Exhibition Days</title>
+  <title>Museum Exhibitions | Ciphers Museum</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="{% static 'style.css' %}">
-
   <style>
-
-    /* Disable homepage hero layout */
-    #home {
-      height: auto !important;
-      background: none !important;
-      padding-bottom: 20px;
-    }
-
-    /* Page heading */
+    body { background: #f4f6f4; }
     .main-heading {
-      font-size: 3rem;
-      margin-bottom: 20px;
+      font-size: 2.6rem;
+      margin-bottom: 16px;
       color: #1c4526;
       text-align: center;
     }
-
-    /* Section wrapper */
     .exhibit-section {
-      padding: 40px 0;
+      padding: 30px 16px 60px;
       display: flex;
       justify-content: center;
     }
-
     .exhibit-container {
-      width: 85%;
+      width: 100%;
+      max-width: 1140px;
       margin: auto;
       text-align: center;
     }
-
-    /* Floating card like timing page */
     .floating-card {
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.72);
       backdrop-filter: blur(10px);
-      padding: 30px;
+      padding: 24px;
       border-radius: 20px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
-      width: 90%;
-      margin: 40px auto;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      margin: 20px auto;
     }
-
-    .floating-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
-    }
-
-    /* Card grid */
     .exhibit-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 25px;
-      margin-top: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
     }
-
-    /* Individual exhibit card */
     .exhibit-card {
       background: white;
       border-radius: 15px;
-      padding: 20px;
-      box-shadow: 0px 5px 20px rgba(0,0,0,0.1);
-      transition: 0.3s ease;
+      padding: 22px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
       text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-
-    .exhibit-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0px 10px 30px rgba(0,0,0,0.15);
-    }
-
-    /* Title */
     .exhibit-card h2 {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       color: #1c4526;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-
-    /* Date */
     .date {
       font-size: 0.9rem;
       color: #666;
       font-style: italic;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-
-    /* Description */
     .exhibit-card p {
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: #444;
-      line-height: 1.5;
+      line-height: 1.55;
     }
-
+    .book-exhibit-btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
+      background: #112a34;
+      color: #ffffff;
+      border-radius: 8px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .book-exhibit-btn:hover { background: #02636e; }
+    @media (max-width: 600px) {
+      .main-heading { font-size: 2rem; }
+      .floating-card { padding: 14px; }
+    }
   </style>
 </head>
-
 <body>
+  {% include 'partials/subpage_nav.html' %}
 
-<!-- NAVBAR -->
-<section class="home" id="home">
-  <div class="home-box">
-    <nav>
-      <div class="logo bars">
-        <h3><a href="{% url 'index' %}">Ciphers</a></h3>
-      </div>
-
-      <div class="menu">
-        <ul>
-          <li><a href="{% url 'index' %}">Home</a></li>
-          <li><a href="{% url 'About' %}">About</a></li>
-          <li><a href="{% url 'time' %}">Timing</a></li>
-          <li><a href="{% url 'exhibit' %}">Exhibition</a></li>
-          <li><a href="{% url 'event' %}">Events</a></li>
-        </ul>
-      </div>
-
-      <div class="login">
-        <ul>
-          {% if user.is_authenticated %}
-            <li>Hello, {{ user.first_name }}</li>
-            <li><a href="{% url 'logout' %}">Logout</a></li>
-          {% else %}
-            <li><a href="{% url 'register' %}">Register</a></li>
-            <li><a href="{% url 'login' %}">Login</a></li>
-          {% endif %}
-        </ul>
-      </div>
-    </nav>
-  </div>
-</section>
-
-<!-- MAIN CONTENT -->
-<section class="exhibit-section">
-  <div class="exhibit-container">
-
-    <h1 class="main-heading">Museum Exhibition Days</h1>
-
-    <div class="floating-card">
-      <div class="exhibit-list">
-
-        {% for exhibit in exhibits %}
-        <div class="exhibit-card">
-          <h2>{{ exhibit.title }}</h2>
-          <div class="date">{{ exhibit.date }}</div>
-          <p>{{ exhibit.description }}</p>
+  <section class="exhibit-section">
+    <div class="exhibit-container">
+      <h1 class="main-heading">Museum Exhibition Days</h1>
+      <div class="floating-card">
+        <div class="exhibit-list">
+          {% for exhibit in exhibits %}
+          <article class="exhibit-card">
+            <div>
+              <h2>{{ exhibit.title }}</h2>
+              <div class="date">{{ exhibit.date }} &bull; Entry ₹{{ exhibit.ticket_price }}</div>
+              <p>{{ exhibit.description }}</p>
+            </div>
+            <a href="{% url 'book_ticket' %}?exhibit={{ exhibit.id }}" class="book-exhibit-btn">Book Exhibition Pass</a>
+          </article>
+          {% empty %}
+            <p>No exhibitions are currently listed.</p>
+          {% endfor %}
         </div>
-        {% endfor %}
-
       </div>
     </div>
+  </section>
 
-  </div>
-</section>
-
+  {% include 'partials/chatbot_widget.html' %}
 </body>
 </html>
