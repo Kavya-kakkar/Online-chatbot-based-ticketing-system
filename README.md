@@ -35,7 +35,7 @@ The project follows a standard Django architecture with dedicated applications h
 
 *   **Backend:** Python, Django
 *   **Frontend:** HTML5, CSS3, Bootstrap 5, JavaScript
-*   **Database:** SQLite (default for development)
+*   **Database:** PostgreSQL (default for development)
 
 ## ⚙️ Installation & Setup
 
@@ -43,7 +43,7 @@ Follow these steps to run the project locally on your machine.
 
 ### Prerequisites
 
-*   Python 3.8+ installed
+*   Python 3.10+ installed
 *   Virtual environment tool (`venv`)
 
 ### Steps
