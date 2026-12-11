@@ -67,6 +67,7 @@ Follow these steps to run the project locally on your machine.
     *(If a `requirements.txt` is missing, you can install Django manually)*
     ```bash
     pip install django
+    pip install django-rest-framework
     ```
 
 4.  **Apply Database Migrations**
